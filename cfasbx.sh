@@ -13,7 +13,7 @@ export LANG=en_US.UTF-8
 [ -z "${sopt+x}" ] || sop=yes
 [ -z "${warp+x}" ] || wap=yes
 [ -z "${alns+x}" ] || alns=yes
-if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'agsbx/(s|x)' || pgrep -f 'agsbx/(s|x)' >/dev/null 2>&1; then
+if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'cfasbx/(s|x)' || pgrep -f 'cfasbx/(s|x)' >/dev/null 2>&1; then
 if [ "$1" = "rep" ]; then
 [ "$vwp" = yes ] || [ "$sop" = yes ] || [ "$vxp" = yes ] || [ "$ssp" = yes ] || [ "$vlp" = yes ] || [ "$vmp" = yes ] || [ "$hyp" = yes ] || [ "$tup" = yes ] || [ "$xhp" = yes ] || [ "$anp" = yes ] || [ "$arp" = yes ] || [ "$alns" = yes ] || { echo "提示：rep重置协议时，请在脚本前至少设置一个协议变量哦，再见！"; exit; }
 fi
@@ -51,7 +51,7 @@ export warp=${warp:-''}
 export name=${name:-''}
 export oap=${oap:-''}
 v46url="https://icanhazip.com"
-agsbxurl="https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh"
+cfasbxurl="https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh"
 showmode(){
 echo "主脚本：bash <(curl -Ls https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh) 或 bash <(wget -qO- https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh)"
 echo "显示节点信息命令：cfasbx list 【或者】 主脚本 list"
@@ -65,7 +65,7 @@ echo "双栈VPS显示IPv4/IPv6节点配置命令：ippz=4或6 cfasbx list 【或
 echo "---------------------------------------------------------"
 echo
 }
-# 完整启动命令：安装/rep 成功时把本次参数存到 $HOME/agsbx/startcmd.log，cfasbx list 直接显示，不用翻历史记录或记事本
+# 完整启动命令：安装/rep 成功时把本次参数存到 $HOME/cfasbx/startcmd.log，cfasbx list 直接显示，不用翻历史记录或记事本
 savestartcmd(){
 local v val cmd=""
 for v in uuid vlpt vmpt vwpt hypt tupt xhpt vxpt anpt sspt arpt sopt warp reym cdnym argo agn agk agqc hyym cftk ippz name oap hyjpt sub subid subpt; do
@@ -81,40 +81,40 @@ done
 [ -z "$vlpt" ] && [ -n "$port_vl_re" ] && cmd="$cmd vlpt=$port_vl_re"
 [ -z "$tupt" ] && [ -n "$port_tu" ] && cmd="$cmd tupt=$port_tu"
 [ -z "$xhpt" ] && [ -n "$port_xh" ] && cmd="$cmd xhpt=$port_xh"
-[ -z "$uuid" ] && [ -s "$HOME/agsbx/uuid" ] && cmd="$cmd uuid=\"$(cat $HOME/agsbx/uuid)\""
-[ -n "$cmd" ] && echo "${cmd# } bash <(curl -Ls $agsbxurl) rep" > "$HOME/agsbx/startcmd.log"
+[ -z "$uuid" ] && [ -s "$HOME/cfasbx/uuid" ] && cmd="$cmd uuid=\"$(cat $HOME/cfasbx/uuid)\""
+[ -n "$cmd" ] && echo "${cmd# } bash <(curl -Ls $cfasbxurl) rep" > "$HOME/cfasbx/startcmd.log"
 }
 # cfasbx list 显示完整启动命令；老安装没有保存过时，按已保存文件重建（hyjpt 等未记录参数不在内）
 showstartcmd(){
-if [ -s "$HOME/agsbx/startcmd.log" ]; then
+if [ -s "$HOME/cfasbx/startcmd.log" ]; then
 echo "**********************************************************"
 echo "完整启动命令（直接复制可重复执行）："
-cat "$HOME/agsbx/startcmd.log"
+cat "$HOME/cfasbx/startcmd.log"
 echo "**********************************************************"
 else
 local cmd="" vlvm ap
-[ -s "$HOME/agsbx/uuid" ] && cmd="$cmd uuid=\"$(cat $HOME/agsbx/uuid)\""
-[ -s "$HOME/agsbx/port_vx" ] && cmd="$cmd vxpt=$(cat $HOME/agsbx/port_vx)"
-[ -s "$HOME/agsbx/port_hy2" ] && cmd="$cmd hypt=$(cat $HOME/agsbx/port_hy2)"
-[ -s "$HOME/agsbx/port_vm_ws" ] && cmd="$cmd vmpt=$(cat $HOME/agsbx/port_vm_ws)"
-[ -s "$HOME/agsbx/port_vw" ] && cmd="$cmd vwpt=$(cat $HOME/agsbx/port_vw)"
-[ -s "$HOME/agsbx/name" ] && cmd="$cmd name=\"$(cat $HOME/agsbx/name)\""
-[ -s "$HOME/agsbx/sbargoym.log" ] && cmd="$cmd agn=\"$(cat $HOME/agsbx/sbargoym.log)\""
-[ -s "$HOME/agsbx/sbargotoken.log" ] && cmd="$cmd agk=\"$(cat $HOME/agsbx/sbargotoken.log)\""
-vlvm=$(cat "$HOME/agsbx/vlvm" 2>/dev/null)
+[ -s "$HOME/cfasbx/uuid" ] && cmd="$cmd uuid=\"$(cat $HOME/cfasbx/uuid)\""
+[ -s "$HOME/cfasbx/port_vx" ] && cmd="$cmd vxpt=$(cat $HOME/cfasbx/port_vx)"
+[ -s "$HOME/cfasbx/port_hy2" ] && cmd="$cmd hypt=$(cat $HOME/cfasbx/port_hy2)"
+[ -s "$HOME/cfasbx/port_vm_ws" ] && cmd="$cmd vmpt=$(cat $HOME/cfasbx/port_vm_ws)"
+[ -s "$HOME/cfasbx/port_vw" ] && cmd="$cmd vwpt=$(cat $HOME/cfasbx/port_vw)"
+[ -s "$HOME/cfasbx/name" ] && cmd="$cmd name=\"$(cat $HOME/cfasbx/name)\""
+[ -s "$HOME/cfasbx/sbargoym.log" ] && cmd="$cmd agn=\"$(cat $HOME/cfasbx/sbargoym.log)\""
+[ -s "$HOME/cfasbx/sbargotoken.log" ] && cmd="$cmd agk=\"$(cat $HOME/cfasbx/sbargotoken.log)\""
+vlvm=$(cat "$HOME/cfasbx/vlvm" 2>/dev/null)
 case "$vlvm" in
 Vmess) cmd="$cmd argo=\"vmpt\"" ;;
 Vless) cmd="$cmd argo=\"vwpt\"" ;;
 Vlessxh) cmd="$cmd argo=\"vxpt\"" ;;
 esac
-ap=$(cat "$HOME/agsbx/argoproto" 2>/dev/null)
+ap=$(cat "$HOME/cfasbx/argoproto" 2>/dev/null)
 [ "$ap" = dual ] || [ "$ap" = quic ] && cmd="$cmd agqc=\"$ap\""
-[ -s "$HOME/agsbx/subtoken.log" ] && cmd="$cmd sub=\"y\" subid=\"$(cat $HOME/agsbx/subtoken.log)\""
-[ -s "$HOME/agsbx/subport.log" ] && cmd="$cmd subpt=$(cat $HOME/agsbx/subport.log)"
+[ -s "$HOME/cfasbx/subtoken.log" ] && cmd="$cmd sub=\"y\" subid=\"$(cat $HOME/cfasbx/subtoken.log)\""
+[ -s "$HOME/cfasbx/subport.log" ] && cmd="$cmd subpt=$(cat $HOME/cfasbx/subport.log)"
 if [ -n "$cmd" ]; then
 echo "**********************************************************"
 echo "完整启动命令（按已保存文件重建；hyjpt 等未记录参数不在内，下次 rep 后自动保存完整版）："
-echo "${cmd# } bash <(curl -Ls $agsbxurl) rep"
+echo "${cmd# } bash <(curl -Ls $cfasbxurl) rep"
 echo "**********************************************************"
 fi
 fi
@@ -131,7 +131,7 @@ amd64|x86_64) cpu=amd64;;
 *) echo "目前脚本不支持$(uname -m)架构" && exit
 esac
 if [ "$1" != "del" ]; then
-mkdir -p "$HOME/agsbx"
+mkdir -p "$HOME/cfasbx"
 if [ ! -f sbx_update ]; then
 echo "执行必要的脚本依赖中，请稍等10秒……"
 if command -v apk >/dev/null 2>&1; then
@@ -163,7 +163,7 @@ res=$(echo "$warpurl" | awk -F'：' '/reserved/{print $2}' | xargs)
 fi
 if [ -n "$name" ]; then
 sxname=$name-
-echo "$sxname" > "$HOME/agsbx/name"
+echo "$sxname" > "$HOME/cfasbx/name"
 echo
 echo "所有节点名称前缀：$name"
 fi
@@ -238,7 +238,7 @@ if [ -z "$xray_latest" ]; then
   echo "警告：无法获取Xray官方最新版本号，跳过更新，继续使用当前版本"
   return 0
 fi
-xray_current=$("$HOME/agsbx/xray" version 2>/dev/null | awk '/^Xray/{print $2}' | sed 's/^v//')
+xray_current=$("$HOME/cfasbx/xray" version 2>/dev/null | awk '/^Xray/{print $2}' | sed 's/^v//')
 if [ -n "$xray_current" ] && [ "$xray_current" = "$xray_latest" ]; then
   echo "Xray已是最新版本：$xray_current，无需更新"
   sbcore="$xray_current"
@@ -252,7 +252,7 @@ case "$cpu" in
 esac
 xray_url="https://github.com/XTLS/Xray-core/releases/download/v${xray_latest}/Xray-linux-${xray_arch}.zip"
 out_zip="/tmp/xray-latest.zip"
-out="$HOME/agsbx/xray"
+out="$HOME/cfasbx/xray"
 rm -f "$out_zip"
 xray_dlsh="/tmp/xray_fetch_$$.sh"
 cat > "$xray_dlsh" << DLEOF
@@ -285,7 +285,7 @@ mv "$extracted" "$out"
 chmod +x "$out"
 rm -f "$out_zip"
 rm -rf "$xray_tmpdir"
-sbcore=$("$HOME/agsbx/xray" version 2>/dev/null | awk '/^Xray/{print $2}' | sed 's/^v//')
+sbcore=$("$HOME/cfasbx/xray" version 2>/dev/null | awk '/^Xray/{print $2}' | sed 's/^v//')
 echo "已安装Xray官方正式版内核：$sbcore"
 }
 upsingbox(){
@@ -311,7 +311,7 @@ if [ -z "$sbx_latest" ]; then
   return 0
 fi
 # 读取本地版本，统一去掉 v 前缀
-sbx_current=$("$HOME/agsbx/sing-box" version 2>/dev/null | awk '/version/{print $NF}' | sed 's/^v//')
+sbx_current=$("$HOME/cfasbx/sing-box" version 2>/dev/null | awk '/version/{print $NF}' | sed 's/^v//')
 if [ -n "$sbx_current" ] && [ "$sbx_current" = "$sbx_latest" ]; then
   echo "Sing-box已是最新版本：$sbx_current，无需更新"
   sbcore="$sbx_current"
@@ -325,7 +325,7 @@ case "$cpu" in
 esac
 sbx_url="https://github.com/SagerNet/sing-box/releases/download/v${sbx_latest}/sing-box-${sbx_latest}-linux-${sbx_arch}.tar.gz"
 out_tar="/tmp/sing-box-latest.tar.gz"
-out="$HOME/agsbx/sing-box"
+out="$HOME/cfasbx/sing-box"
 rm -f "$out_tar"
 # 同样用临时脚本执行下载，避免 fd 污染
 sbx_dlsh="/tmp/sbx_fetch_$$.sh"
@@ -359,31 +359,31 @@ mv "$extracted" "$out"
 chmod +x "$out"
 rm -f "$out_tar"
 rm -rf "$sbx_tmpdir"
-sbcore=$("$HOME/agsbx/sing-box" version 2>/dev/null | awk '/version/{print $NF}' | sed 's/^v//')
+sbcore=$("$HOME/cfasbx/sing-box" version 2>/dev/null | awk '/version/{print $NF}' | sed 's/^v//')
 echo "已安装Sing-box官方正式版内核：$sbcore"
 }
 insuuid(){
-if [ -z "$uuid" ] && [ ! -e "$HOME/agsbx/uuid" ]; then
-if [ -e "$HOME/agsbx/sing-box" ]; then
-uuid=$("$HOME/agsbx/sing-box" generate uuid)
+if [ -z "$uuid" ] && [ ! -e "$HOME/cfasbx/uuid" ]; then
+if [ -e "$HOME/cfasbx/sing-box" ]; then
+uuid=$("$HOME/cfasbx/sing-box" generate uuid)
 else
-uuid=$("$HOME/agsbx/xray" uuid)
+uuid=$("$HOME/cfasbx/xray" uuid)
 fi
-echo "$uuid" > "$HOME/agsbx/uuid"
+echo "$uuid" > "$HOME/cfasbx/uuid"
 elif [ -n "$uuid" ]; then
-echo "$uuid" > "$HOME/agsbx/uuid"
+echo "$uuid" > "$HOME/cfasbx/uuid"
 fi
-uuid=$(cat "$HOME/agsbx/uuid")
+uuid=$(cat "$HOME/cfasbx/uuid")
 echo "UUID密码：$uuid"
 }
 installxray(){
 echo
 echo "=========启用xray内核========="
-mkdir -p "$HOME/agsbx/xrk"
-if [ ! -e "$HOME/agsbx/xray" ]; then
+mkdir -p "$HOME/cfasbx/xrk"
+if [ ! -e "$HOME/cfasbx/xray" ]; then
 upxray
 fi
-cat > "$HOME/agsbx/xr.json" <<EOF
+cat > "$HOME/cfasbx/xr.json" <<EOF
 {
   "log": {
   "loglevel": "none"
@@ -395,44 +395,44 @@ if [ -n "$xhp" ] || [ -n "$vlp" ]; then
 if [ -z "$ym_vl_re" ]; then
 ym_vl_re=apple.com
 fi
-echo "$ym_vl_re" > "$HOME/agsbx/ym_vl_re"
+echo "$ym_vl_re" > "$HOME/cfasbx/ym_vl_re"
 echo "Reality域名：$ym_vl_re"
-if [ ! -e "$HOME/agsbx/xrk/private_key" ]; then
-key_pair=$("$HOME/agsbx/xray" x25519)
+if [ ! -e "$HOME/cfasbx/xrk/private_key" ]; then
+key_pair=$("$HOME/cfasbx/xray" x25519)
 private_key=$(echo "$key_pair" | awk -F':' '/PrivateKey/ {print $2}' | xargs)
 public_key=$(echo "$key_pair" | awk -F':' '/Password/ {print $2}' | xargs)
 short_id=$(date +%s%N | sha256sum | cut -c 1-8)
-echo "$private_key" > "$HOME/agsbx/xrk/private_key"
-echo "$public_key" > "$HOME/agsbx/xrk/public_key"
-echo "$short_id" > "$HOME/agsbx/xrk/short_id"
+echo "$private_key" > "$HOME/cfasbx/xrk/private_key"
+echo "$public_key" > "$HOME/cfasbx/xrk/public_key"
+echo "$short_id" > "$HOME/cfasbx/xrk/short_id"
 fi
-private_key_x=$(cat "$HOME/agsbx/xrk/private_key")
-public_key_x=$(cat "$HOME/agsbx/xrk/public_key")
-short_id_x=$(cat "$HOME/agsbx/xrk/short_id")
+private_key_x=$(cat "$HOME/cfasbx/xrk/private_key")
+public_key_x=$(cat "$HOME/cfasbx/xrk/public_key")
+short_id_x=$(cat "$HOME/cfasbx/xrk/short_id")
 fi
 if [ -n "$xhp" ] || [ -n "$vxp" ] || [ -n "$vwp" ]; then
-if [ ! -e "$HOME/agsbx/xrk/dekey" ]; then
-vlkey=$("$HOME/agsbx/xray" vlessenc)
+if [ ! -e "$HOME/cfasbx/xrk/dekey" ]; then
+vlkey=$("$HOME/cfasbx/xray" vlessenc)
 dekey=$(echo "$vlkey" | grep '"decryption":' | sed -n '2p' | cut -d' ' -f2- | tr -d '"')
 enkey=$(echo "$vlkey" | grep '"encryption":' | sed -n '2p' | cut -d' ' -f2- | tr -d '"')
-echo "$dekey" > "$HOME/agsbx/xrk/dekey"
-echo "$enkey" > "$HOME/agsbx/xrk/enkey"
+echo "$dekey" > "$HOME/cfasbx/xrk/dekey"
+echo "$enkey" > "$HOME/cfasbx/xrk/enkey"
 fi
-dekey=$(cat "$HOME/agsbx/xrk/dekey")
-enkey=$(cat "$HOME/agsbx/xrk/enkey")
+dekey=$(cat "$HOME/cfasbx/xrk/dekey")
+enkey=$(cat "$HOME/cfasbx/xrk/enkey")
 fi
 
 if [ -n "$xhp" ]; then
 xhp=xhpt
-if [ -z "$port_xh" ] && [ ! -e "$HOME/agsbx/port_xh" ]; then
+if [ -z "$port_xh" ] && [ ! -e "$HOME/cfasbx/port_xh" ]; then
 port_xh=$(shuf -i 10000-65535 -n 1)
-echo "$port_xh" > "$HOME/agsbx/port_xh"
+echo "$port_xh" > "$HOME/cfasbx/port_xh"
 elif [ -n "$port_xh" ]; then
-echo "$port_xh" > "$HOME/agsbx/port_xh"
+echo "$port_xh" > "$HOME/cfasbx/port_xh"
 fi
-port_xh=$(cat "$HOME/agsbx/port_xh")
+port_xh=$(cat "$HOME/cfasbx/port_xh")
 echo "Vless-xhttp-reality-enc端口：$port_xh"
-cat >> "$HOME/agsbx/xr.json" <<EOF
+cat >> "$HOME/cfasbx/xr.json" <<EOF
     {
       "tag":"xhttp-reality",
       "listen": "::",
@@ -477,19 +477,19 @@ xhp=xhptargo
 fi
 if [ -n "$vxp" ]; then
 vxp=vxpt
-if [ -z "$port_vx" ] && [ ! -e "$HOME/agsbx/port_vx" ]; then
+if [ -z "$port_vx" ] && [ ! -e "$HOME/cfasbx/port_vx" ]; then
 port_vx=$(shuf -i 10000-65535 -n 1)
-echo "$port_vx" > "$HOME/agsbx/port_vx"
+echo "$port_vx" > "$HOME/cfasbx/port_vx"
 elif [ -n "$port_vx" ]; then
-echo "$port_vx" > "$HOME/agsbx/port_vx"
+echo "$port_vx" > "$HOME/cfasbx/port_vx"
 fi
-port_vx=$(cat "$HOME/agsbx/port_vx")
+port_vx=$(cat "$HOME/cfasbx/port_vx")
 echo "Vless-xhttp-enc端口：$port_vx"
 if [ -n "$cdnym" ]; then
-echo "$cdnym" > "$HOME/agsbx/cdnym"
+echo "$cdnym" > "$HOME/cfasbx/cdnym"
 echo "80系CDN或者回源CDN的host域名 (确保IP已解析在CF域名)：$cdnym"
 fi
-cat >> "$HOME/agsbx/xr.json" <<EOF
+cat >> "$HOME/cfasbx/xr.json" <<EOF
     {
       "tag":"vless-xhttp",
       "listen": "::",
@@ -524,19 +524,19 @@ vxp=vxptargo
 fi
 if [ -n "$vwp" ]; then
 vwp=vwpt
-if [ -z "$port_vw" ] && [ ! -e "$HOME/agsbx/port_vw" ]; then
+if [ -z "$port_vw" ] && [ ! -e "$HOME/cfasbx/port_vw" ]; then
 port_vw=$(shuf -i 10000-65535 -n 1)
-echo "$port_vw" > "$HOME/agsbx/port_vw"
+echo "$port_vw" > "$HOME/cfasbx/port_vw"
 elif [ -n "$port_vw" ]; then
-echo "$port_vw" > "$HOME/agsbx/port_vw"
+echo "$port_vw" > "$HOME/cfasbx/port_vw"
 fi
-port_vw=$(cat "$HOME/agsbx/port_vw")
+port_vw=$(cat "$HOME/cfasbx/port_vw")
 echo "Vless-ws-enc端口：$port_vw"
 if [ -n "$cdnym" ]; then
-echo "$cdnym" > "$HOME/agsbx/cdnym"
+echo "$cdnym" > "$HOME/cfasbx/cdnym"
 echo "80系CDN或者回源CDN的host域名 (确保IP已解析在CF域名)：$cdnym"
 fi
-cat >> "$HOME/agsbx/xr.json" <<EOF
+cat >> "$HOME/cfasbx/xr.json" <<EOF
     {
       "tag":"vless-ws",
       "listen": "::",
@@ -569,15 +569,15 @@ vwp=vwptargo
 fi
 if [ -n "$vlp" ]; then
 vlp=vlpt
-if [ -z "$port_vl_re" ] && [ ! -e "$HOME/agsbx/port_vl_re" ]; then
+if [ -z "$port_vl_re" ] && [ ! -e "$HOME/cfasbx/port_vl_re" ]; then
 port_vl_re=$(shuf -i 10000-65535 -n 1)
-echo "$port_vl_re" > "$HOME/agsbx/port_vl_re"
+echo "$port_vl_re" > "$HOME/cfasbx/port_vl_re"
 elif [ -n "$port_vl_re" ]; then
-echo "$port_vl_re" > "$HOME/agsbx/port_vl_re"
+echo "$port_vl_re" > "$HOME/cfasbx/port_vl_re"
 fi
-port_vl_re=$(cat "$HOME/agsbx/port_vl_re")
+port_vl_re=$(cat "$HOME/cfasbx/port_vl_re")
 echo "Vless-tcp-reality-v端口：$port_vl_re"
-cat >> "$HOME/agsbx/xr.json" <<EOF
+cat >> "$HOME/cfasbx/xr.json" <<EOF
         {
             "tag":"reality-vision",
             "listen": "::",
@@ -621,7 +621,7 @@ installsb(){
 echo
 echo "=========启用Sing-box内核========="
 upsingbox
-cat > "$HOME/agsbx/sb.json" <<EOF
+cat > "$HOME/cfasbx/sb.json" <<EOF
 {
 "log": {
     "disabled": false,
@@ -631,49 +631,49 @@ cat > "$HOME/agsbx/sb.json" <<EOF
   "inbounds": [
 EOF
 insuuid
-command -v openssl >/dev/null 2>&1 && openssl ecparam -genkey -name prime256v1 -out "$HOME/agsbx/private.key" >/dev/null 2>&1
-command -v openssl >/dev/null 2>&1 && openssl req -new -x509 -days 36500 -key "$HOME/agsbx/private.key" -out "$HOME/agsbx/cert.pem" -subj "/CN=www.bing.com" >/dev/null 2>&1
-if [ ! -f "$HOME/agsbx/private.key" ]; then
-openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout "$HOME/agsbx/private.key" -out "$HOME/agsbx/cert.pem" -subj "/CN=www.bing.com" -days 36500 >/dev/null 2>&1
+command -v openssl >/dev/null 2>&1 && openssl ecparam -genkey -name prime256v1 -out "$HOME/cfasbx/private.key" >/dev/null 2>&1
+command -v openssl >/dev/null 2>&1 && openssl req -new -x509 -days 36500 -key "$HOME/cfasbx/private.key" -out "$HOME/cfasbx/cert.pem" -subj "/CN=www.bing.com" >/dev/null 2>&1
+if [ ! -f "$HOME/cfasbx/private.key" ]; then
+openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout "$HOME/cfasbx/private.key" -out "$HOME/cfasbx/cert.pem" -subj "/CN=www.bing.com" -days 36500 >/dev/null 2>&1
 fi
-hy2crt="$HOME/agsbx/cert.pem"; hy2key="$HOME/agsbx/private.key"
+hy2crt="$HOME/cfasbx/cert.pem"; hy2key="$HOME/cfasbx/private.key"
 if [ -n "$hyp" ] && [ -n "$hyym" ] && [ -n "$cftk" ]; then
 echo "申请Hysteria2正式证书（ACME DNS-01 / Cloudflare）：$hyym"
-rm -f "$HOME/agsbx/hy2.crt" "$HOME/agsbx/hy2.key"
+rm -f "$HOME/cfasbx/hy2.crt" "$HOME/cfasbx/hy2.key"
 [ -x "$HOME/.acme.sh/acme.sh" ] || (curl -sL https://get.acme.sh | sh >/dev/null 2>&1)
 if [ -x "$HOME/.acme.sh/acme.sh" ]; then
 export CF_Token="$cftk"
 "$HOME/.acme.sh/acme.sh" --set-default-ca --server letsencrypt >/dev/null 2>&1
 "$HOME/.acme.sh/acme.sh" --issue --dns dns_cf -d "$hyym" --keylength ec-256 --server letsencrypt >/dev/null 2>&1
-"$HOME/.acme.sh/acme.sh" --install-cert -d "$hyym" --ecc --fullchain-file "$HOME/agsbx/hy2.crt" --key-file "$HOME/agsbx/hy2.key" --reloadcmd "systemctl restart sb >/dev/null 2>&1 || rc-service sb restart >/dev/null 2>&1 || true" >/dev/null 2>&1
+"$HOME/.acme.sh/acme.sh" --install-cert -d "$hyym" --ecc --fullchain-file "$HOME/cfasbx/hy2.crt" --key-file "$HOME/cfasbx/hy2.key" --reloadcmd "systemctl restart sb >/dev/null 2>&1 || rc-service sb restart >/dev/null 2>&1 || true" >/dev/null 2>&1
 fi
-if [ -s "$HOME/agsbx/hy2.crt" ] && [ -s "$HOME/agsbx/hy2.key" ]; then
-hy2crt="$HOME/agsbx/hy2.crt"; hy2key="$HOME/agsbx/hy2.key"
-echo "$hyym" > "$HOME/agsbx/hyym"
+if [ -s "$HOME/cfasbx/hy2.crt" ] && [ -s "$HOME/cfasbx/hy2.key" ]; then
+hy2crt="$HOME/cfasbx/hy2.crt"; hy2key="$HOME/cfasbx/hy2.key"
+echo "$hyym" > "$HOME/cfasbx/hyym"
 echo "Hysteria2正式证书申请成功，到期前由acme.sh自动续期"
 else
-rm -f "$HOME/agsbx/hyym"
+rm -f "$HOME/cfasbx/hyym"
 echo "Hysteria2正式证书申请失败，已回退为自签证书（请检查域名是否在Cloudflare、Token权限是否为Zone.DNS编辑）"
 fi
 else
-rm -f "$HOME/agsbx/hyym"
+rm -f "$HOME/cfasbx/hyym"
 fi
 if [ -s /root/skyca/cert.crt ] && [ -s /root/skyca/private.key ]; then
 hy2crt=/root/skyca/cert.crt; hy2key=/root/skyca/private.key
-[ -s /root/skyca/ca.log ] && cat /root/skyca/ca.log > "$HOME/agsbx/hyym"
+[ -s /root/skyca/ca.log ] && cat /root/skyca/ca.log > "$HOME/cfasbx/hyym"
 echo "Hysteria2直接调用 /root/skyca 证书"
 fi
 if [ -n "$hyp" ]; then
 hyp=hypt
-if [ -z "$port_hy2" ] && [ ! -e "$HOME/agsbx/port_hy2" ]; then
+if [ -z "$port_hy2" ] && [ ! -e "$HOME/cfasbx/port_hy2" ]; then
 port_hy2=$(shuf -i 10000-65535 -n 1)
-echo "$port_hy2" > "$HOME/agsbx/port_hy2"
+echo "$port_hy2" > "$HOME/cfasbx/port_hy2"
 elif [ -n "$port_hy2" ]; then
-echo "$port_hy2" > "$HOME/agsbx/port_hy2"
+echo "$port_hy2" > "$HOME/cfasbx/port_hy2"
 fi
-port_hy2=$(cat "$HOME/agsbx/port_hy2")
+port_hy2=$(cat "$HOME/cfasbx/port_hy2")
 echo "Hysteria2端口：$port_hy2"
-cat >> "$HOME/agsbx/sb.json" <<EOF
+cat >> "$HOME/cfasbx/sb.json" <<EOF
     {
         "type": "hysteria2",
         "tag": "hy2-sb",
@@ -700,15 +700,15 @@ hyp=hyptargo
 fi
 if [ -n "$tup" ]; then
 tup=tupt
-if [ -z "$port_tu" ] && [ ! -e "$HOME/agsbx/port_tu" ]; then
+if [ -z "$port_tu" ] && [ ! -e "$HOME/cfasbx/port_tu" ]; then
 port_tu=$(shuf -i 10000-65535 -n 1)
-echo "$port_tu" > "$HOME/agsbx/port_tu"
+echo "$port_tu" > "$HOME/cfasbx/port_tu"
 elif [ -n "$port_tu" ]; then
-echo "$port_tu" > "$HOME/agsbx/port_tu"
+echo "$port_tu" > "$HOME/cfasbx/port_tu"
 fi
-port_tu=$(cat "$HOME/agsbx/port_tu")
+port_tu=$(cat "$HOME/cfasbx/port_tu")
 echo "Tuic端口：$port_tu"
-cat >> "$HOME/agsbx/sb.json" <<EOF
+cat >> "$HOME/cfasbx/sb.json" <<EOF
         {
             "type":"tuic",
             "tag": "tuic5-sb",
@@ -726,8 +726,8 @@ cat >> "$HOME/agsbx/sb.json" <<EOF
                 "alpn": [
                     "h3"
                 ],
-                "certificate_path": "$HOME/agsbx/cert.pem",
-                "key_path": "$HOME/agsbx/private.key"
+                "certificate_path": "$HOME/cfasbx/cert.pem",
+                "key_path": "$HOME/cfasbx/private.key"
             }
         },
 EOF
@@ -736,15 +736,15 @@ tup=tuptargo
 fi
 if [ -n "$anp" ]; then
 anp=anpt
-if [ -z "$port_an" ] && [ ! -e "$HOME/agsbx/port_an" ]; then
+if [ -z "$port_an" ] && [ ! -e "$HOME/cfasbx/port_an" ]; then
 port_an=$(shuf -i 10000-65535 -n 1)
-echo "$port_an" > "$HOME/agsbx/port_an"
+echo "$port_an" > "$HOME/cfasbx/port_an"
 elif [ -n "$port_an" ]; then
-echo "$port_an" > "$HOME/agsbx/port_an"
+echo "$port_an" > "$HOME/cfasbx/port_an"
 fi
-port_an=$(cat "$HOME/agsbx/port_an")
+port_an=$(cat "$HOME/cfasbx/port_an")
 echo "Anytls端口：$port_an"
-cat >> "$HOME/agsbx/sb.json" <<EOF
+cat >> "$HOME/cfasbx/sb.json" <<EOF
         {
             "type":"anytls",
             "tag":"anytls-sb",
@@ -758,8 +758,8 @@ cat >> "$HOME/agsbx/sb.json" <<EOF
             "padding_scheme":[],
             "tls":{
                 "enabled": true,
-                "certificate_path": "$HOME/agsbx/cert.pem",
-                "key_path": "$HOME/agsbx/private.key"
+                "certificate_path": "$HOME/cfasbx/cert.pem",
+                "key_path": "$HOME/cfasbx/private.key"
             }
         },
 EOF
@@ -771,30 +771,30 @@ arp=arpt
 if [ -z "$ym_vl_re" ]; then
 ym_vl_re=apple.com
 fi
-echo "$ym_vl_re" > "$HOME/agsbx/ym_vl_re"
+echo "$ym_vl_re" > "$HOME/cfasbx/ym_vl_re"
 echo "Reality域名：$ym_vl_re"
-mkdir -p "$HOME/agsbx/sbk"
-if [ ! -e "$HOME/agsbx/sbk/private_key" ]; then
-key_pair=$("$HOME/agsbx/sing-box" generate reality-keypair)
+mkdir -p "$HOME/cfasbx/sbk"
+if [ ! -e "$HOME/cfasbx/sbk/private_key" ]; then
+key_pair=$("$HOME/cfasbx/sing-box" generate reality-keypair)
 private_key=$(echo "$key_pair" | awk '/PrivateKey/ {print $2}' | tr -d '"')
 public_key=$(echo "$key_pair" | awk '/PublicKey/ {print $2}' | tr -d '"')
-short_id=$("$HOME/agsbx/sing-box" generate rand --hex 4)
-echo "$private_key" > "$HOME/agsbx/sbk/private_key"
-echo "$public_key" > "$HOME/agsbx/sbk/public_key"
-echo "$short_id" > "$HOME/agsbx/sbk/short_id"
+short_id=$("$HOME/cfasbx/sing-box" generate rand --hex 4)
+echo "$private_key" > "$HOME/cfasbx/sbk/private_key"
+echo "$public_key" > "$HOME/cfasbx/sbk/public_key"
+echo "$short_id" > "$HOME/cfasbx/sbk/short_id"
 fi
-private_key_s=$(cat "$HOME/agsbx/sbk/private_key")
-public_key_s=$(cat "$HOME/agsbx/sbk/public_key")
-short_id_s=$(cat "$HOME/agsbx/sbk/short_id")
-if [ -z "$port_ar" ] && [ ! -e "$HOME/agsbx/port_ar" ]; then
+private_key_s=$(cat "$HOME/cfasbx/sbk/private_key")
+public_key_s=$(cat "$HOME/cfasbx/sbk/public_key")
+short_id_s=$(cat "$HOME/cfasbx/sbk/short_id")
+if [ -z "$port_ar" ] && [ ! -e "$HOME/cfasbx/port_ar" ]; then
 port_ar=$(shuf -i 10000-65535 -n 1)
-echo "$port_ar" > "$HOME/agsbx/port_ar"
+echo "$port_ar" > "$HOME/cfasbx/port_ar"
 elif [ -n "$port_ar" ]; then
-echo "$port_ar" > "$HOME/agsbx/port_ar"
+echo "$port_ar" > "$HOME/cfasbx/port_ar"
 fi
-port_ar=$(cat "$HOME/agsbx/port_ar")
+port_ar=$(cat "$HOME/cfasbx/port_ar")
 echo "Any-Reality端口：$port_ar"
-cat >> "$HOME/agsbx/sb.json" <<EOF
+cat >> "$HOME/cfasbx/sb.json" <<EOF
         {
             "type":"anytls",
             "tag":"anyreality-sb",
@@ -826,20 +826,20 @@ arp=arptargo
 fi
 if [ -n "$ssp" ]; then
 ssp=sspt
-if [ ! -e "$HOME/agsbx/sskey" ]; then
-sskey=$("$HOME/agsbx/sing-box" generate rand 16 --base64)
-echo "$sskey" > "$HOME/agsbx/sskey"
+if [ ! -e "$HOME/cfasbx/sskey" ]; then
+sskey=$("$HOME/cfasbx/sing-box" generate rand 16 --base64)
+echo "$sskey" > "$HOME/cfasbx/sskey"
 fi
-if [ -z "$port_ss" ] && [ ! -e "$HOME/agsbx/port_ss" ]; then
+if [ -z "$port_ss" ] && [ ! -e "$HOME/cfasbx/port_ss" ]; then
 port_ss=$(shuf -i 10000-65535 -n 1)
-echo "$port_ss" > "$HOME/agsbx/port_ss"
+echo "$port_ss" > "$HOME/cfasbx/port_ss"
 elif [ -n "$port_ss" ]; then
-echo "$port_ss" > "$HOME/agsbx/port_ss"
+echo "$port_ss" > "$HOME/cfasbx/port_ss"
 fi
-sskey=$(cat "$HOME/agsbx/sskey")
-port_ss=$(cat "$HOME/agsbx/port_ss")
+sskey=$(cat "$HOME/cfasbx/sskey")
+port_ss=$(cat "$HOME/cfasbx/port_ss")
 echo "Shadowsocks-2022端口：$port_ss"
-cat >> "$HOME/agsbx/sb.json" <<EOF
+cat >> "$HOME/cfasbx/sb.json" <<EOF
         {
             "type": "shadowsocks",
             "tag":"ss-2022",
@@ -857,20 +857,20 @@ fi
 xrsbvm(){
 if [ -n "$vmp" ]; then
 vmp=vmpt
-if [ -z "$port_vm_ws" ] && [ ! -e "$HOME/agsbx/port_vm_ws" ]; then
+if [ -z "$port_vm_ws" ] && [ ! -e "$HOME/cfasbx/port_vm_ws" ]; then
 port_vm_ws=$(shuf -i 10000-65535 -n 1)
-echo "$port_vm_ws" > "$HOME/agsbx/port_vm_ws"
+echo "$port_vm_ws" > "$HOME/cfasbx/port_vm_ws"
 elif [ -n "$port_vm_ws" ]; then
-echo "$port_vm_ws" > "$HOME/agsbx/port_vm_ws"
+echo "$port_vm_ws" > "$HOME/cfasbx/port_vm_ws"
 fi
-port_vm_ws=$(cat "$HOME/agsbx/port_vm_ws")
+port_vm_ws=$(cat "$HOME/cfasbx/port_vm_ws")
 echo "Vmess-ws端口：$port_vm_ws"
 if [ -n "$cdnym" ]; then
-echo "$cdnym" > "$HOME/agsbx/cdnym"
+echo "$cdnym" > "$HOME/cfasbx/cdnym"
 echo "80系CDN或者回源CDN的host域名 (确保IP已解析在CF域名)：$cdnym"
 fi
-if [ -e "$HOME/agsbx/xr.json" ]; then
-cat >> "$HOME/agsbx/xr.json" <<EOF
+if [ -e "$HOME/cfasbx/xr.json" ]; then
+cat >> "$HOME/cfasbx/xr.json" <<EOF
         {
             "tag": "vmess-xr",
             "listen": "::",
@@ -898,7 +898,7 @@ cat >> "$HOME/agsbx/xr.json" <<EOF
          }, 
 EOF
 else
-cat >> "$HOME/agsbx/sb.json" <<EOF
+cat >> "$HOME/cfasbx/sb.json" <<EOF
 {
         "type": "vmess",
         "tag": "vmess-sb",
@@ -927,16 +927,16 @@ fi
 xrsbso(){
 if [ -n "$sop" ]; then
 sop=sopt
-if [ -z "$port_so" ] && [ ! -e "$HOME/agsbx/port_so" ]; then
+if [ -z "$port_so" ] && [ ! -e "$HOME/cfasbx/port_so" ]; then
 port_so=$(shuf -i 10000-65535 -n 1)
-echo "$port_so" > "$HOME/agsbx/port_so"
+echo "$port_so" > "$HOME/cfasbx/port_so"
 elif [ -n "$port_so" ]; then
-echo "$port_so" > "$HOME/agsbx/port_so"
+echo "$port_so" > "$HOME/cfasbx/port_so"
 fi
-port_so=$(cat "$HOME/agsbx/port_so")
+port_so=$(cat "$HOME/cfasbx/port_so")
 echo "Socks5端口：$port_so"
-if [ -e "$HOME/agsbx/xr.json" ]; then
-cat >> "$HOME/agsbx/xr.json" <<EOF
+if [ -e "$HOME/cfasbx/xr.json" ]; then
+cat >> "$HOME/cfasbx/xr.json" <<EOF
         {
          "tag": "socks5-xr",
          "port": ${port_so},
@@ -960,7 +960,7 @@ cat >> "$HOME/agsbx/xr.json" <<EOF
          }, 
 EOF
 else
-cat >> "$HOME/agsbx/sb.json" <<EOF
+cat >> "$HOME/cfasbx/sb.json" <<EOF
     {
       "tag": "socks5-sb",
       "type": "socks",
@@ -981,9 +981,9 @@ fi
 }
 
 xrsbout(){
-if [ -e "$HOME/agsbx/xr.json" ]; then
-sed -i '${s/,\s*$//}' "$HOME/agsbx/xr.json"
-cat >> "$HOME/agsbx/xr.json" <<EOF
+if [ -e "$HOME/cfasbx/xr.json" ]; then
+sed -i '${s/,\s*$//}' "$HOME/cfasbx/xr.json"
+cat >> "$HOME/cfasbx/xr.json" <<EOF
   ],
   "outbounds": [
     {
@@ -1057,7 +1057,7 @@ After=network.target
 Type=simple
 NoNewPrivileges=yes
 TimeoutStartSec=0
-ExecStart=/root/agsbx/xray run -c /root/agsbx/xr.json
+ExecStart=/root/cfasbx/xray run -c /root/cfasbx/xr.json
 Restart=on-failure
 RestartSec=5s
 StandardOutput=journal
@@ -1072,8 +1072,8 @@ elif command -v rc-service >/dev/null 2>&1 && [ "$EUID" -eq 0 ]; then
 cat > /etc/init.d/xray <<EOF
 #!/sbin/openrc-run
 description="xr service"
-command="/root/agsbx/xray"
-command_args="run -c /root/agsbx/xr.json"
+command="/root/cfasbx/xray"
+command_args="run -c /root/cfasbx/xr.json"
 command_background=yes
 pidfile="/run/xray.pid"
 command_background="yes"
@@ -1085,12 +1085,12 @@ chmod +x /etc/init.d/xray >/dev/null 2>&1
 rc-update add xray default >/dev/null 2>&1
 rc-service xray start >/dev/null 2>&1
 else
-nohup "$HOME/agsbx/xray" run -c "$HOME/agsbx/xr.json" >/dev/null 2>&1 &
+nohup "$HOME/cfasbx/xray" run -c "$HOME/cfasbx/xr.json" >/dev/null 2>&1 &
 fi
 fi
-if [ -e "$HOME/agsbx/sb.json" ]; then
-sed -i '${s/,\s*$//}' "$HOME/agsbx/sb.json"
-cat >> "$HOME/agsbx/sb.json" <<EOF
+if [ -e "$HOME/cfasbx/sb.json" ]; then
+sed -i '${s/,\s*$//}' "$HOME/cfasbx/sb.json"
+cat >> "$HOME/cfasbx/sb.json" <<EOF
   ],
   "outbounds": [
     {
@@ -1148,7 +1148,7 @@ After=network.target
 Type=simple
 NoNewPrivileges=yes
 TimeoutStartSec=0
-ExecStart=/root/agsbx/sing-box run -c /root/agsbx/sb.json
+ExecStart=/root/cfasbx/sing-box run -c /root/cfasbx/sb.json
 Restart=on-failure
 RestartSec=5s
 StandardOutput=journal
@@ -1163,8 +1163,8 @@ elif command -v rc-service >/dev/null 2>&1 && [ "$EUID" -eq 0 ]; then
 cat > /etc/init.d/sing-box <<EOF
 #!/sbin/openrc-run
 description="sb service"
-command="/root/agsbx/sing-box"
-command_args="run -c /root/agsbx/sb.json"
+command="/root/cfasbx/sing-box"
+command_args="run -c /root/cfasbx/sb.json"
 command_background=yes
 pidfile="/run/sing-box.pid"
 command_background="yes"
@@ -1176,7 +1176,7 @@ chmod +x /etc/init.d/sing-box >/dev/null 2>&1
 rc-update add sing-box default >/dev/null 2>&1
 rc-service sing-box start >/dev/null 2>&1
 else
-nohup "$HOME/agsbx/sing-box" run -c "$HOME/agsbx/sb.json" >/dev/null 2>&1 &
+nohup "$HOME/cfasbx/sing-box" run -c "$HOME/cfasbx/sb.json" >/dev/null 2>&1 &
 fi
 fi
 }
@@ -1206,14 +1206,14 @@ fi
 if [ -n "$argo" ] && [ -n "$vmag" ]; then
 echo
 echo "=========启用Cloudflared-argo内核========="
-if [ ! -e "$HOME/agsbx/cloudflared" ]; then
+if [ ! -e "$HOME/cfasbx/cloudflared" ]; then
 argocore=$({ command -v curl >/dev/null 2>&1 && curl -Ls https://data.jsdelivr.com/v1/package/gh/cloudflare/cloudflared || wget -qO- https://data.jsdelivr.com/v1/package/gh/cloudflare/cloudflared; } | grep -Eo '"[0-9.]+"' | sed -n 1p | tr -d '",')
 echo "下载Cloudflared-argo最新正式版内核：$argocore"
-url="https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-$cpu"; out="$HOME/agsbx/cloudflared"; (command -v curl>/dev/null 2>&1 && curl -Lo "$out" -# --retry 2 "$url") || (command -v wget>/dev/null 2>&1 && timeout 3 wget -O "$out" --tries=2 "$url")
-chmod +x "$HOME/agsbx/cloudflared"
+url="https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-$cpu"; out="$HOME/cfasbx/cloudflared"; (command -v curl>/dev/null 2>&1 && curl -Lo "$out" -# --retry 2 "$url") || (command -v wget>/dev/null 2>&1 && timeout 3 wget -O "$out" --tries=2 "$url")
+chmod +x "$HOME/cfasbx/cloudflared"
 fi
-if [ "$argo" = "vmpt" ]; then argoport=$(cat "$HOME/agsbx/port_vm_ws" 2>/dev/null); echo "Vmess" > "$HOME/agsbx/vlvm"; elif [ "$argo" = "vwpt" ]; then argoport=$(cat "$HOME/agsbx/port_vw" 2>/dev/null); echo "Vless" > "$HOME/agsbx/vlvm"; elif [ "$argo" = "vxpt" ]; then argoport=$(cat "$HOME/agsbx/port_vx" 2>/dev/null); echo "Vlessxh" > "$HOME/agsbx/vlvm"; fi; echo "$argoport" > "$HOME/agsbx/argoport.log"
-if [ "$agqc" = "dual" ]; then argoproto=dual; elif [ "$agqc" = "quic" ]; then argoproto=quic; else argoproto=http2; fi; echo "$argoproto" > "$HOME/agsbx/argoproto"
+if [ "$argo" = "vmpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vm_ws" 2>/dev/null); echo "Vmess" > "$HOME/cfasbx/vlvm"; elif [ "$argo" = "vwpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vw" 2>/dev/null); echo "Vless" > "$HOME/cfasbx/vlvm"; elif [ "$argo" = "vxpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vx" 2>/dev/null); echo "Vlessxh" > "$HOME/cfasbx/vlvm"; fi; echo "$argoport" > "$HOME/cfasbx/argoport.log"
+if [ "$agqc" = "dual" ]; then argoproto=dual; elif [ "$agqc" = "quic" ]; then argoproto=quic; else argoproto=http2; fi; echo "$argoproto" > "$HOME/cfasbx/argoproto"
 if [ "$argoproto" = "dual" ]; then argoproto_main=http2; else argoproto_main="$argoproto"; fi
 if [ -n "${ARGO_DOMAIN}" ] && [ -n "${ARGO_AUTH}" ]; then
 argoname='固定'
@@ -1226,7 +1226,7 @@ After=network.target
 Type=simple
 NoNewPrivileges=yes
 TimeoutStartSec=0
-ExecStart=/root/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol ${argoproto_main} run --token "${ARGO_AUTH}"
+ExecStart=/root/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol ${argoproto_main} run --token "${ARGO_AUTH}"
 Restart=on-failure
 RestartSec=5s
 [Install]
@@ -1244,7 +1244,7 @@ After=network.target
 Type=simple
 NoNewPrivileges=yes
 TimeoutStartSec=0
-ExecStart=/root/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token "${ARGO_AUTH}"
+ExecStart=/root/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token "${ARGO_AUTH}"
 Restart=on-failure
 RestartSec=5s
 [Install]
@@ -1258,7 +1258,7 @@ elif command -v rc-service >/dev/null 2>&1 && [ "$EUID" -eq 0 ]; then
 cat > /etc/init.d/argo <<EOF
 #!/sbin/openrc-run
 description="argo service"
-command="/root/agsbx/cloudflared tunnel"
+command="/root/cfasbx/cloudflared tunnel"
 command_args="--no-autoupdate --edge-ip-version auto --protocol ${argoproto_main} run --token ${ARGO_AUTH}"
 pidfile="/run/argo.pid"
 command_background="yes"
@@ -1273,7 +1273,7 @@ if [ "$argoproto" = "dual" ]; then
 cat > /etc/init.d/argo-quic <<EOF
 #!/sbin/openrc-run
 description="argo quic service"
-command="/root/agsbx/cloudflared tunnel"
+command="/root/cfasbx/cloudflared tunnel"
 command_args="--no-autoupdate --edge-ip-version auto --protocol quic run --token ${ARGO_AUTH}"
 pidfile="/run/argo-quic.pid"
 command_background="yes"
@@ -1286,23 +1286,23 @@ rc-update add argo-quic default >/dev/null 2>&1
 rc-service argo-quic start >/dev/null 2>&1
 fi
 else
-nohup "$HOME/agsbx/cloudflared" tunnel --no-autoupdate --edge-ip-version auto --protocol http2 run --token "${ARGO_AUTH}" >/dev/null 2>&1 &
+nohup "$HOME/cfasbx/cloudflared" tunnel --no-autoupdate --edge-ip-version auto --protocol http2 run --token "${ARGO_AUTH}" >/dev/null 2>&1 &
 if [ "$argoproto" = "dual" ]; then
-nohup "$HOME/agsbx/cloudflared" tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token "${ARGO_AUTH}" >/dev/null 2>&1 &
+nohup "$HOME/cfasbx/cloudflared" tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token "${ARGO_AUTH}" >/dev/null 2>&1 &
 fi
 fi
-echo "${ARGO_DOMAIN}" > "$HOME/agsbx/sbargoym.log"
-echo "${ARGO_AUTH}" > "$HOME/agsbx/sbargotoken.log"
+echo "${ARGO_DOMAIN}" > "$HOME/cfasbx/sbargoym.log"
+echo "${ARGO_AUTH}" > "$HOME/cfasbx/sbargotoken.log"
 else
 argoname='临时'
-nohup "$HOME/agsbx/cloudflared" tunnel --url http://localhost:$(cat $HOME/agsbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol ${argoproto_main} > $HOME/agsbx/argo.log 2>&1 &
+nohup "$HOME/cfasbx/cloudflared" tunnel --url http://localhost:$(cat $HOME/cfasbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol ${argoproto_main} > $HOME/cfasbx/argo.log 2>&1 &
 fi
 echo "申请Argo$argoname隧道中……请稍等"
 sleep 15
 if [ -n "${ARGO_DOMAIN}" ] && [ -n "${ARGO_AUTH}" ]; then
-argodomain=$(cat "$HOME/agsbx/sbargoym.log" 2>/dev/null)
+argodomain=$(cat "$HOME/cfasbx/sbargoym.log" 2>/dev/null)
 else
-argodomain=$(grep -a trycloudflare.com "$HOME/agsbx/argo.log" 2>/dev/null | awk 'NR==2{print}' | awk -F// '{print $2}' | awk '{print $1}')
+argodomain=$(grep -a trycloudflare.com "$HOME/cfasbx/argo.log" 2>/dev/null | awk 'NR==2{print}' | awk -F// '{print $2}' | awk '{print $1}')
 fi
 if [ -n "${argodomain}" ]; then
 echo "Argo$argoname隧道申请成功"
@@ -1312,15 +1312,15 @@ fi
 fi
 sleep 5
 echo
-if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'agsbx/(s|x)' || pgrep -f 'agsbx/(s|x)' >/dev/null 2>&1 ; then
+if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'cfasbx/(s|x)' || pgrep -f 'cfasbx/(s|x)' >/dev/null 2>&1 ; then
 [ -f ~/.bashrc ] || touch ~/.bashrc
-sed -i '/agsbx/d' ~/.bashrc
+sed -i '/cfasbx/d' ~/.bashrc
 SCRIPT_PATH="$HOME/bin/cfasbx"
 mkdir -p "$HOME/bin"
-(command -v curl >/dev/null 2>&1 && curl -sL "$agsbxurl" -o "$SCRIPT_PATH") || (command -v wget >/dev/null 2>&1 && wget -qO "$SCRIPT_PATH" "$agsbxurl")
+(command -v curl >/dev/null 2>&1 && curl -sL "$cfasbxurl" -o "$SCRIPT_PATH") || (command -v wget >/dev/null 2>&1 && wget -qO "$SCRIPT_PATH" "$cfasbxurl")
 chmod +x "$SCRIPT_PATH"
 if ! pidof systemd >/dev/null 2>&1 && ! command -v rc-service >/dev/null 2>&1; then
-echo "if ! find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'agsbx/(s|x)' && ! pgrep -f 'agsbx/(s|x)' >/dev/null 2>&1; then echo '检测到系统可能中断过，或者变量格式错误？建议在SSH对话框输入 reboot 重启下服务器。现在自动执行Cfasbx脚本的节点恢复操作，请稍等……'; sleep 6; export cdnym=\"${cdnym}\" name=\"${name}\" ippz=\"${ippz}\" argo=\"${argo}\" uuid=\"${uuid}\" $wap=\"${warp}\" $xhp=\"${port_xh}\" $vxp=\"${port_vx}\" $ssp=\"${port_ss}\" $sop=\"${port_so}\" $anp=\"${port_an}\" $arp=\"${port_ar}\" $vlp=\"${port_vl_re}\" $vwp=\"${port_vw}\" $vmp=\"${port_vm_ws}\" $hyp=\"${port_hy2}\" $tup=\"${port_tu}\" reym=\"${ym_vl_re}\" agn=\"${ARGO_DOMAIN}\" agk=\"${ARGO_AUTH}\"; bash "$HOME/bin/cfasbx"; fi" >> ~/.bashrc
+echo "if ! find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'cfasbx/(s|x)' && ! pgrep -f 'cfasbx/(s|x)' >/dev/null 2>&1; then echo '检测到系统可能中断过，或者变量格式错误？建议在SSH对话框输入 reboot 重启下服务器。现在自动执行Cfasbx脚本的节点恢复操作，请稍等……'; sleep 6; export cdnym=\"${cdnym}\" name=\"${name}\" ippz=\"${ippz}\" argo=\"${argo}\" uuid=\"${uuid}\" $wap=\"${warp}\" $xhp=\"${port_xh}\" $vxp=\"${port_vx}\" $ssp=\"${port_ss}\" $sop=\"${port_so}\" $anp=\"${port_an}\" $arp=\"${port_ar}\" $vlp=\"${port_vl_re}\" $vwp=\"${port_vw}\" $vmp=\"${port_vm_ws}\" $hyp=\"${port_hy2}\" $tup=\"${port_tu}\" reym=\"${ym_vl_re}\" agn=\"${ARGO_DOMAIN}\" agk=\"${ARGO_AUTH}\"; bash "$HOME/bin/cfasbx"; fi" >> ~/.bashrc
 fi
 sed -i '/export PATH="\$HOME\/bin:\$PATH"/d' ~/.bashrc
 echo 'export PATH="$HOME/bin:$PATH"' >> "$HOME/.bashrc"
@@ -1328,23 +1328,23 @@ grep -qxF 'source ~/.bashrc' ~/.bash_profile 2>/dev/null || echo 'source ~/.bash
 . ~/.bashrc 2>/dev/null
 crontab -l > /tmp/crontab.tmp 2>/dev/null
 if ! pidof systemd >/dev/null 2>&1 && ! command -v rc-service >/dev/null 2>&1; then
-sed -i '/agsbx\/sing-box/d' /tmp/crontab.tmp
-sed -i '/agsbx\/xray/d' /tmp/crontab.tmp
-if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -q 'agsbx/s' || pgrep -f 'agsbx/s' >/dev/null 2>&1 ; then
-echo '@reboot sleep 10 && /bin/sh -c "nohup $HOME/agsbx/sing-box run -c $HOME/agsbx/sb.json >/dev/null 2>&1 &"' >> /tmp/crontab.tmp
+sed -i '/cfasbx\/sing-box/d' /tmp/crontab.tmp
+sed -i '/cfasbx\/xray/d' /tmp/crontab.tmp
+if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -q 'cfasbx/s' || pgrep -f 'cfasbx/s' >/dev/null 2>&1 ; then
+echo '@reboot sleep 10 && /bin/sh -c "nohup $HOME/cfasbx/sing-box run -c $HOME/cfasbx/sb.json >/dev/null 2>&1 &"' >> /tmp/crontab.tmp
 fi
-if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -q 'agsbx/x' || pgrep -f 'agsbx/x' >/dev/null 2>&1 ; then
-echo '@reboot sleep 10 && /bin/sh -c "nohup $HOME/agsbx/xray run -c $HOME/agsbx/xr.json >/dev/null 2>&1 &"' >> /tmp/crontab.tmp
+if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -q 'cfasbx/x' || pgrep -f 'cfasbx/x' >/dev/null 2>&1 ; then
+echo '@reboot sleep 10 && /bin/sh -c "nohup $HOME/cfasbx/xray run -c $HOME/cfasbx/xr.json >/dev/null 2>&1 &"' >> /tmp/crontab.tmp
 fi
 fi
-sed -i '/agsbx\/cloudflared/d' /tmp/crontab.tmp
+sed -i '/cfasbx\/cloudflared/d' /tmp/crontab.tmp
 if [ -n "$argo" ] && [ -n "$vmag" ]; then
 if [ -n "${ARGO_DOMAIN}" ] && [ -n "${ARGO_AUTH}" ]; then
 if ! pidof systemd >/dev/null 2>&1 && ! command -v rc-service >/dev/null 2>&1; then
-if [ "$(cat $HOME/agsbx/argoproto 2>/dev/null)" = "dual" ]; then
-echo '@reboot sleep 10 && /bin/sh -c "nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol http2 run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 & nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &"' >> /tmp/crontab.tmp
+if [ "$(cat $HOME/cfasbx/argoproto 2>/dev/null)" = "dual" ]; then
+echo '@reboot sleep 10 && /bin/sh -c "nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol http2 run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 & nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &"' >> /tmp/crontab.tmp
 else
-echo '@reboot sleep 10 && /bin/sh -c "nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol $(cat $HOME/agsbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &"' >> /tmp/crontab.tmp
+echo '@reboot sleep 10 && /bin/sh -c "nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol $(cat $HOME/cfasbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &"' >> /tmp/crontab.tmp
 fi
 fi
 else
@@ -1352,14 +1352,14 @@ if command -v apk >/dev/null 2>&1; then
 cat > /etc/local.d/alpinecfasbx.start <<EOF
 #!/bin/bash
 sleep 10
-nohup $HOME/agsbx/cloudflared tunnel --url http://localhost:\$(cat $HOME/agsbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol ${argoproto_main} > $HOME/agsbx/argo.log 2>&1 &
+nohup $HOME/cfasbx/cloudflared tunnel --url http://localhost:\$(cat $HOME/cfasbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol ${argoproto_main} > $HOME/cfasbx/argo.log 2>&1 &
 sleep 10
 HOME="$HOME" $HOME/bin/cfasbx list >/dev/null 2>&1
 EOF
 chmod +x /etc/local.d/alpinecfasbx.start
 rc-update add local default >/dev/null 2>&1
 else
-echo '@reboot sleep 10 && /bin/bash -c "nohup $HOME/agsbx/cloudflared tunnel --url http://localhost:$(cat $HOME/agsbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol $(cat $HOME/agsbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) > $HOME/agsbx/argo.log 2>&1 & sleep 10 && bash $HOME/bin/cfasbx list >/dev/null 2>&1"' >> /tmp/crontab.tmp
+echo '@reboot sleep 10 && /bin/bash -c "nohup $HOME/cfasbx/cloudflared tunnel --url http://localhost:$(cat $HOME/cfasbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol $(cat $HOME/cfasbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) > $HOME/cfasbx/argo.log 2>&1 & sleep 10 && bash $HOME/bin/cfasbx list >/dev/null 2>&1"' >> /tmp/crontab.tmp
 fi
 fi
 fi
@@ -1381,18 +1381,18 @@ fi
 cfasbxstatus(){
 echo "=========当前三大内核运行状态========="
 procs=$(find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null)
-if echo "$procs" | grep -Eq 'agsbx/s' || pgrep -f 'agsbx/s' >/dev/null 2>&1; then
-echo "Sing-box (版本V$("$HOME/agsbx/sing-box" version 2>/dev/null | awk '/version/{print $NF}'))：运行中"
+if echo "$procs" | grep -Eq 'cfasbx/s' || pgrep -f 'cfasbx/s' >/dev/null 2>&1; then
+echo "Sing-box (版本V$("$HOME/cfasbx/sing-box" version 2>/dev/null | awk '/version/{print $NF}'))：运行中"
 else
 echo "Sing-box：未启用"
 fi
-if echo "$procs" | grep -Eq 'agsbx/x' || pgrep -f 'agsbx/x' >/dev/null 2>&1; then
-echo "Xray (版本V$("$HOME/agsbx/xray" version 2>/dev/null | awk '/^Xray/{print $2}'))：运行中"
+if echo "$procs" | grep -Eq 'cfasbx/x' || pgrep -f 'cfasbx/x' >/dev/null 2>&1; then
+echo "Xray (版本V$("$HOME/cfasbx/xray" version 2>/dev/null | awk '/^Xray/{print $2}'))：运行中"
 else
 echo "Xray：未启用"
 fi
-if echo "$procs" | grep -Eq 'agsbx/c' || pgrep -f 'agsbx/c' >/dev/null 2>&1; then
-echo "Argo (版本V$("$HOME/agsbx/cloudflared" version 2>/dev/null | awk '{print $3}'))：运行中"
+if echo "$procs" | grep -Eq 'cfasbx/c' || pgrep -f 'cfasbx/c' >/dev/null 2>&1; then
+echo "Argo (版本V$("$HOME/cfasbx/cloudflared" version 2>/dev/null | awk '{print $3}'))：运行中"
 else
 echo "Argo：未启用"
 fi
@@ -1412,10 +1412,10 @@ ipbest(){
 serip=$( (command -v curl >/dev/null 2>&1 && (curl -s4m5 -k "$v46url" 2>/dev/null || curl -s6m5 -k "$v46url" 2>/dev/null) ) || (command -v wget >/dev/null 2>&1 && (timeout 3 wget -4 -qO- --tries=2 "$v46url" 2>/dev/null || timeout 3 wget -6 -qO- --tries=2 "$v46url" 2>/dev/null) ) )
 if echo "$serip" | grep -q ':'; then
 server_ip="[$serip]"
-echo "$server_ip" > "$HOME/agsbx/server_ip.log"
+echo "$server_ip" > "$HOME/cfasbx/server_ip.log"
 else
 server_ip="$serip"
-echo "$server_ip" > "$HOME/agsbx/server_ip.log"
+echo "$server_ip" > "$HOME/cfasbx/server_ip.log"
 fi
 }
 ipchange(){
@@ -1453,25 +1453,25 @@ if [ -z "$v4" ]; then
 ipbest
 else
 server_ip="$v4"
-echo "$server_ip" > "$HOME/agsbx/server_ip.log"
+echo "$server_ip" > "$HOME/cfasbx/server_ip.log"
 fi
 elif [ "$ippz" = "6" ]; then
 if [ -z "$v6" ]; then
 ipbest
 else
 server_ip="[$v6]"
-echo "$server_ip" > "$HOME/agsbx/server_ip.log"
+echo "$server_ip" > "$HOME/cfasbx/server_ip.log"
 fi
 else
 ipbest
 fi
 }
 ipchange
-rm -rf "$HOME/agsbx/jhsub.txt"
-uuid=$(cat "$HOME/agsbx/uuid")
-server_ip=$(cat "$HOME/agsbx/server_ip.log")
-sxname=$(cat "$HOME/agsbx/name" 2>/dev/null)
-xvvmcdnym=$(cat "$HOME/agsbx/cdnym" 2>/dev/null)
+rm -rf "$HOME/cfasbx/jhsub.txt"
+uuid=$(cat "$HOME/cfasbx/uuid")
+server_ip=$(cat "$HOME/cfasbx/server_ip.log")
+sxname=$(cat "$HOME/cfasbx/name" 2>/dev/null)
+xvvmcdnym=$(cat "$HOME/cfasbx/cdnym" 2>/dev/null)
 echo "*********************************************************"
 echo "*********************************************************"
 echo "Cfasbx脚本输出节点配置如下："
@@ -1480,65 +1480,65 @@ case "$server_ip" in
 104.28*|\[2a09*) echo "检测到有WARP的IP作为客户端地址 (104.28或者2a09开头的IP)，请把客户端地址上的WARP的IP手动更换为VPS本地IPV4或者IPV6地址" && sleep 3 ;;
 esac
 echo
-ym_vl_re=$(cat "$HOME/agsbx/ym_vl_re" 2>/dev/null)
+ym_vl_re=$(cat "$HOME/cfasbx/ym_vl_re" 2>/dev/null)
 cfip() { echo $((RANDOM % 13 + 1)); }
-if [ -e "$HOME/agsbx/xray" ]; then
-private_key_x=$(cat "$HOME/agsbx/xrk/private_key" 2>/dev/null)
-public_key_x=$(cat "$HOME/agsbx/xrk/public_key" 2>/dev/null)
-short_id_x=$(cat "$HOME/agsbx/xrk/short_id" 2>/dev/null)
-enkey=$(cat "$HOME/agsbx/xrk/enkey" 2>/dev/null)
+if [ -e "$HOME/cfasbx/xray" ]; then
+private_key_x=$(cat "$HOME/cfasbx/xrk/private_key" 2>/dev/null)
+public_key_x=$(cat "$HOME/cfasbx/xrk/public_key" 2>/dev/null)
+short_id_x=$(cat "$HOME/cfasbx/xrk/short_id" 2>/dev/null)
+enkey=$(cat "$HOME/cfasbx/xrk/enkey" 2>/dev/null)
 fi
-if [ -e "$HOME/agsbx/sing-box" ]; then
-private_key_s=$(cat "$HOME/agsbx/sbk/private_key" 2>/dev/null)
-public_key_s=$(cat "$HOME/agsbx/sbk/public_key" 2>/dev/null)
-short_id_s=$(cat "$HOME/agsbx/sbk/short_id" 2>/dev/null)
-sskey=$(cat "$HOME/agsbx/sskey" 2>/dev/null)
+if [ -e "$HOME/cfasbx/sing-box" ]; then
+private_key_s=$(cat "$HOME/cfasbx/sbk/private_key" 2>/dev/null)
+public_key_s=$(cat "$HOME/cfasbx/sbk/public_key" 2>/dev/null)
+short_id_s=$(cat "$HOME/cfasbx/sbk/short_id" 2>/dev/null)
+sskey=$(cat "$HOME/cfasbx/sskey" 2>/dev/null)
 fi
-if grep xhttp-reality "$HOME/agsbx/xr.json" >/dev/null 2>&1; then
+if grep xhttp-reality "$HOME/cfasbx/xr.json" >/dev/null 2>&1; then
 echo "💣【 Vless-xhttp-reality-enc 】支持ENC加密，节点信息如下："
-port_xh=$(cat "$HOME/agsbx/port_xh")
+port_xh=$(cat "$HOME/cfasbx/port_xh")
 vl_xh_link="vless://$uuid@$server_ip:$port_xh?encryption=$enkey&flow=xtls-rprx-vision&security=reality&sni=$ym_vl_re&fp=chrome&pbk=$public_key_x&sid=$short_id_x&type=xhttp&path=$uuid-xh&mode=auto#${sxname}vl-xhttp-reality-enc-$hostname"
-echo "$vl_xh_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$vl_xh_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$vl_xh_link"
 echo
 fi
-if grep vless-xhttp "$HOME/agsbx/xr.json" >/dev/null 2>&1; then
+if grep vless-xhttp "$HOME/cfasbx/xr.json" >/dev/null 2>&1; then
 echo "💣【 Vless-xhttp-enc 】支持ENC加密，节点信息如下："
-port_vx=$(cat "$HOME/agsbx/port_vx")
+port_vx=$(cat "$HOME/cfasbx/port_vx")
 vl_vx_link="vless://$uuid@$server_ip:$port_vx?encryption=$enkey&flow=xtls-rprx-vision&type=xhttp&path=$uuid-vx&mode=auto#${sxname}vl-xhttp-enc-$hostname"
-echo "$vl_vx_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$vl_vx_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$vl_vx_link"
 echo
-if [ -f "$HOME/agsbx/cdnym" ]; then
+if [ -f "$HOME/cfasbx/cdnym" ]; then
 echo "💣【 Vless-xhttp-ecn-cdn 】支持ENC加密，节点信息如下："
 echo "注：默认地址 yg数字.ygkkk.dpdns.org 可自行更换优选IP域名，如是回源端口需手动修改443或者80系端口"
 vl_vx_cdn_link="vless://$uuid@yg$(cfip).ygkkk.dpdns.org:$port_vx?encryption=$enkey&flow=xtls-rprx-vision&type=xhttp&host=$xvvmcdnym&path=$uuid-vx&mode=auto#${sxname}vl-xhttp-enc-cdn-$hostname"
-echo "$vl_vx_cdn_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$vl_vx_cdn_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$vl_vx_cdn_link"
 echo
 fi
 fi
-if grep vless-ws "$HOME/agsbx/xr.json" >/dev/null 2>&1; then
+if grep vless-ws "$HOME/cfasbx/xr.json" >/dev/null 2>&1; then
 echo "💣【 Vless-ws-enc 】支持ENC加密，节点信息如下："
-port_vw=$(cat "$HOME/agsbx/port_vw")
+port_vw=$(cat "$HOME/cfasbx/port_vw")
 vl_vw_link="vless://$uuid@$server_ip:$port_vw?encryption=$enkey&flow=xtls-rprx-vision&type=ws&path=$uuid-vw#${sxname}vl-ws-enc-$hostname"
-echo "$vl_vw_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$vl_vw_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$vl_vw_link"
 echo
-if [ -f "$HOME/agsbx/cdnym" ]; then
+if [ -f "$HOME/cfasbx/cdnym" ]; then
 echo "💣【 Vless-ws-enc-cdn 】支持ENC加密，节点信息如下："
 echo "注：默认地址 yg数字.ygkkk.dpdns.org 可自行更换优选IP域名，如是回源端口需手动修改443或者80系端口"
 vl_vw_cdn_link="vless://$uuid@yg$(cfip).ygkkk.dpdns.org:$port_vw?encryption=$enkey&flow=xtls-rprx-vision&type=ws&host=$xvvmcdnym&path=$uuid-vw#${sxname}vl-ws-enc-cdn-$hostname"
-echo "$vl_vw_cdn_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$vl_vw_cdn_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$vl_vw_cdn_link"
 echo
 fi
 fi
-if grep reality-vision "$HOME/agsbx/xr.json" >/dev/null 2>&1; then
+if grep reality-vision "$HOME/cfasbx/xr.json" >/dev/null 2>&1; then
 echo "💣【 Vless-tcp-reality-vision 】节点信息如下："
-port_vl_re=$(cat "$HOME/agsbx/port_vl_re")
+port_vl_re=$(cat "$HOME/cfasbx/port_vl_re")
 vl_link="vless://$uuid@$server_ip:$port_vl_re?encryption=none&flow=xtls-rprx-vision&security=reality&sni=$ym_vl_re&fp=chrome&pbk=$public_key_x&sid=$short_id_x&type=tcp&headerType=none#${sxname}vl-reality-vision-$hostname"
-echo "$vl_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$vl_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$vl_link"
 echo
 sbvlpt(){
@@ -1591,11 +1591,11 @@ clvlpt1(){
 echo "- ${sxname}vless-reality-vision-$hostname"
 }
 fi
-if grep ss-2022 "$HOME/agsbx/sb.json" >/dev/null 2>&1; then
+if grep ss-2022 "$HOME/cfasbx/sb.json" >/dev/null 2>&1; then
 echo "💣【 Shadowsocks-2022 】节点信息如下："
-port_ss=$(cat "$HOME/agsbx/port_ss")
+port_ss=$(cat "$HOME/cfasbx/port_ss")
 ss_link="ss://$(echo -n "2022-blake3-aes-128-gcm:$sskey@$server_ip:$port_ss" | base64 -w0)#${sxname}Shadowsocks-2022-$hostname"
-echo "$ss_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$ss_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$ss_link"
 echo
 sbsspt(){
@@ -1634,11 +1634,11 @@ clsspt1(){
 echo "- ${sxname}Shadowsocks-2022-$hostname"
 }
 fi
-if grep vmess-xr "$HOME/agsbx/xr.json" >/dev/null 2>&1 || grep vmess-sb "$HOME/agsbx/sb.json" >/dev/null 2>&1; then
+if grep vmess-xr "$HOME/cfasbx/xr.json" >/dev/null 2>&1 || grep vmess-sb "$HOME/cfasbx/sb.json" >/dev/null 2>&1; then
 echo "💣【 Vmess-ws 】节点信息如下："
-port_vm_ws=$(cat "$HOME/agsbx/port_vm_ws")
+port_vm_ws=$(cat "$HOME/cfasbx/port_vm_ws")
 vm_link="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vm-ws-$hostname\", \"add\": \"$server_ip\", \"port\": \"$port_vm_ws\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"www.bing.com\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vm_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$vm_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$vm_link"
 echo
 sbvmpt(){
@@ -1697,20 +1697,20 @@ EOF
 clvmpt1(){
 echo "- ${sxname}vmess-ws-$hostname"
 }
-if [ -f "$HOME/agsbx/cdnym" ]; then
+if [ -f "$HOME/cfasbx/cdnym" ]; then
 echo "💣【 Vmess-ws-cdn 】节点信息如下："
 echo "注：默认地址 yg数字.ygkkk.dpdns.org 可自行更换优选IP域名，如是回源端口需手动修改443或者80系端口"
 vm_cdn_link="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vm-ws-cdn-$hostname\", \"add\": \"yg$(cfip).ygkkk.dpdns.org\", \"port\": \"$port_vm_ws\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$xvvmcdnym\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vm_cdn_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$vm_cdn_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$vm_cdn_link"
 echo
 fi
 fi
-if grep anytls-sb "$HOME/agsbx/sb.json" >/dev/null 2>&1; then
+if grep anytls-sb "$HOME/cfasbx/sb.json" >/dev/null 2>&1; then
 echo "💣【 AnyTLS 】节点信息如下："
-port_an=$(cat "$HOME/agsbx/port_an")
+port_an=$(cat "$HOME/cfasbx/port_an")
 an_link="anytls://$uuid@$server_ip:$port_an?insecure=1&allowInsecure=1#${sxname}anytls-$hostname"
-echo "$an_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$an_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$an_link"
 echo
 sbanpt(){
@@ -1754,11 +1754,11 @@ clanpt1(){
 echo "- ${sxname}anytls-$hostname"
 }
 fi
-if grep anyreality-sb "$HOME/agsbx/sb.json" >/dev/null 2>&1; then
+if grep anyreality-sb "$HOME/cfasbx/sb.json" >/dev/null 2>&1; then
 echo "💣【 Any-Reality 】节点信息如下："
-port_ar=$(cat "$HOME/agsbx/port_ar")
+port_ar=$(cat "$HOME/cfasbx/port_ar")
 ar_link="anytls://$uuid@$server_ip:$port_ar?security=reality&sni=$ym_vl_re&fp=chrome&pbk=$public_key_s&sid=$short_id_s&type=tcp&headerType=none#${sxname}any-reality-$hostname"
-echo "$ar_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$ar_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$ar_link"
 echo
 sbarpt(){
@@ -1792,9 +1792,9 @@ sbarpt1(){
 echo "\"${sxname}any-reality-$hostname\","
 }
 fi
-if grep hy2-sb "$HOME/agsbx/sb.json" >/dev/null 2>&1; then
+if grep hy2-sb "$HOME/cfasbx/sb.json" >/dev/null 2>&1; then
 echo "💣【 Hysteria2 】节点信息如下："
-port_hy2=$(cat "$HOME/agsbx/port_hy2")
+port_hy2=$(cat "$HOME/cfasbx/port_hy2")
 hy2_ports=$(iptables -t nat -nL --line 2>/dev/null | grep -w "$port_hy2" | awk '{print $8}' | sed 's/dpts://; s/dpt://' | tr '\n' ',' | sed 's/,$//')
 if [ -n "$hy2_ports" ] && [ -n "$hyjpt" ]; then
 echo "Hysteria2跳跃端口已开启：$hy2_ports"
@@ -1809,9 +1809,9 @@ EOF
 else
 hyps=
 fi
-if [ -s "$HOME/agsbx/hyym" ]; then hysni=$(cat "$HOME/agsbx/hyym"); hyins=0; hyinsb=false; else hysni=www.bing.com; hyins=1; hyinsb=true; fi
+if [ -s "$HOME/cfasbx/hyym" ]; then hysni=$(cat "$HOME/cfasbx/hyym"); hyins=0; hyinsb=false; else hysni=www.bing.com; hyins=1; hyinsb=true; fi
 hy2_link="hysteria2://$uuid@$server_ip:$port_hy2?security=tls&alpn=h3&insecure=${hyins}&allowInsecure=${hyins}$hyps&sni=${hysni}#${sxname}hy2-$hostname"
-echo "$hy2_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$hy2_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$hy2_link"
 echo
 sbhypt(){
@@ -1856,11 +1856,11 @@ clhypt1(){
 echo "- ${sxname}hysteria2-$hostname"
 }
 fi
-if grep tuic5-sb "$HOME/agsbx/sb.json" >/dev/null 2>&1; then
+if grep tuic5-sb "$HOME/cfasbx/sb.json" >/dev/null 2>&1; then
 echo "💣【 Tuic 】节点信息如下："
-port_tu=$(cat "$HOME/agsbx/port_tu")
+port_tu=$(cat "$HOME/cfasbx/port_tu")
 tuic5_link="tuic://$uuid:$uuid@$server_ip:$port_tu?congestion_control=bbr&udp_relay_mode=native&alpn=h3&sni=www.bing.com&insecure=1&allowInsecure=1&allow_insecure=1#${sxname}tuic-$hostname"
-echo "$tuic5_link" >> "$HOME/agsbx/jhsub.txt"
+echo "$tuic5_link" >> "$HOME/cfasbx/jhsub.txt"
 echo "$tuic5_link"
 echo
 sbtupt(){
@@ -1912,9 +1912,9 @@ cltupt1(){
 echo "- ${sxname}tuic5-$hostname"
 }
 fi
-if grep socks5-xr "$HOME/agsbx/xr.json" >/dev/null 2>&1 || grep socks5-sb "$HOME/agsbx/sb.json" >/dev/null 2>&1; then
+if grep socks5-xr "$HOME/cfasbx/xr.json" >/dev/null 2>&1 || grep socks5-sb "$HOME/cfasbx/sb.json" >/dev/null 2>&1; then
 echo "💣【 Socks5 】客户端信息如下："
-port_so=$(cat "$HOME/agsbx/port_so")
+port_so=$(cat "$HOME/cfasbx/port_so")
 echo "请配合其他应用内置代理使用，勿做节点直接使用"
 echo "客户端地址：$server_ip"
 echo "客户端端口：$port_so"
@@ -1922,37 +1922,37 @@ echo "客户端用户名：$uuid"
 echo "客户端密码：$uuid"
 echo
 fi
-argodomain=$(cat "$HOME/agsbx/sbargoym.log" 2>/dev/null)
-[ -z "$argodomain" ] && argodomain=$(grep -a trycloudflare.com "$HOME/agsbx/argo.log" 2>/dev/null | awk 'NR==2{print}' | awk -F// '{print $2}' | awk '{print $1}')
+argodomain=$(cat "$HOME/cfasbx/sbargoym.log" 2>/dev/null)
+[ -z "$argodomain" ] && argodomain=$(grep -a trycloudflare.com "$HOME/cfasbx/argo.log" 2>/dev/null | awk 'NR==2{print}' | awk -F// '{print $2}' | awk '{print $1}')
 if [ -n "$argodomain" ]; then
-vlvm=$(cat $HOME/agsbx/vlvm 2>/dev/null)
+vlvm=$(cat $HOME/cfasbx/vlvm 2>/dev/null)
 if [ "$vlvm" = "Vmess" ]; then
 vmatls_link1="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-443\", \"add\": \"$cdnip1\", \"port\": \"443\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
-echo "$vmatls_link1" >> "$HOME/agsbx/jhsub.txt"
+echo "$vmatls_link1" >> "$HOME/cfasbx/jhsub.txt"
 vmatls_link2="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-8443\", \"add\": \"yg2.ygkkk.dpdns.org\", \"port\": \"8443\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
-echo "$vmatls_link2" >> "$HOME/agsbx/jhsub.txt"
+echo "$vmatls_link2" >> "$HOME/cfasbx/jhsub.txt"
 vmatls_link3="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2053\", \"add\": \"yg3.ygkkk.dpdns.org\", \"port\": \"2053\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
-echo "$vmatls_link3" >> "$HOME/agsbx/jhsub.txt"
+echo "$vmatls_link3" >> "$HOME/cfasbx/jhsub.txt"
 vmatls_link4="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2083\", \"add\": \"yg4.ygkkk.dpdns.org\", \"port\": \"2083\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
-echo "$vmatls_link4" >> "$HOME/agsbx/jhsub.txt"
+echo "$vmatls_link4" >> "$HOME/cfasbx/jhsub.txt"
 vmatls_link5="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2087\", \"add\": \"yg5.ygkkk.dpdns.org\", \"port\": \"2087\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
-echo "$vmatls_link5" >> "$HOME/agsbx/jhsub.txt"
+echo "$vmatls_link5" >> "$HOME/cfasbx/jhsub.txt"
 vmatls_link6="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2096\", \"add\": \"[2606:4700::0]\", \"port\": \"2096\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
-echo "$vmatls_link6" >> "$HOME/agsbx/jhsub.txt"
+echo "$vmatls_link6" >> "$HOME/cfasbx/jhsub.txt"
 vma_link7="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-80\", \"add\": \"$cdnip2\", \"port\": \"80\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vma_link7" >> "$HOME/agsbx/jhsub.txt"
+echo "$vma_link7" >> "$HOME/cfasbx/jhsub.txt"
 vma_link8="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-8080\", \"add\": \"yg7.ygkkk.dpdns.org\", \"port\": \"8080\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vma_link8" >> "$HOME/agsbx/jhsub.txt"
+echo "$vma_link8" >> "$HOME/cfasbx/jhsub.txt"
 vma_link9="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-8880\", \"add\": \"yg8.ygkkk.dpdns.org\", \"port\": \"8880\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vma_link9" >> "$HOME/agsbx/jhsub.txt"
+echo "$vma_link9" >> "$HOME/cfasbx/jhsub.txt"
 vma_link10="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2052\", \"add\": \"yg9.ygkkk.dpdns.org\", \"port\": \"2052\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vma_link10" >> "$HOME/agsbx/jhsub.txt"
+echo "$vma_link10" >> "$HOME/cfasbx/jhsub.txt"
 vma_link11="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2082\", \"add\": \"yg10.ygkkk.dpdns.org\", \"port\": \"2082\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vma_link11" >> "$HOME/agsbx/jhsub.txt"
+echo "$vma_link11" >> "$HOME/cfasbx/jhsub.txt"
 vma_link12="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2086\", \"add\": \"yg11.ygkkk.dpdns.org\", \"port\": \"2086\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vma_link12" >> "$HOME/agsbx/jhsub.txt"
+echo "$vma_link12" >> "$HOME/cfasbx/jhsub.txt"
 vma_link13="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2095\", \"add\": \"[2400:cb00:2049::0]\", \"port\": \"2095\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
-echo "$vma_link13" >> "$HOME/agsbx/jhsub.txt"
+echo "$vma_link13" >> "$HOME/cfasbx/jhsub.txt"
 sbvmargopt(){
 cat <<EOF
 {
@@ -2055,21 +2055,21 @@ echo "- ${sxname}vmess-ws-argo-$hostname-80"
 }
 elif [ "$vlvm" = "Vless" ]; then
 vwatls_link1="vless://$uuid@$cdnip1:443?encryption=$enkey&flow=xtls-rprx-vision&type=ws&host=$argodomain&path=$uuid-vw&security=tls&sni=$argodomain&fp=chrome&insecure=0&allowInsecure=0#${sxname}vless-ws-tls-argo-enc-vision-$hostname"
-echo "$vwatls_link1" >> "$HOME/agsbx/jhsub.txt"
+echo "$vwatls_link1" >> "$HOME/cfasbx/jhsub.txt"
 vwa_link2="vless://$uuid@$cdnip2:80?encryption=$enkey&flow=xtls-rprx-vision&type=ws&host=$argodomain&path=$uuid-vw&security=none#${sxname}vless-ws-argo-enc-vision-$hostname"
-echo "$vwa_link2" >> "$HOME/agsbx/jhsub.txt"
+echo "$vwa_link2" >> "$HOME/cfasbx/jhsub.txt"
 elif [ "$vlvm" = "Vlessxh" ]; then
 vwatls_link1="vless://$uuid@$cdnip1:443?encryption=$enkey&flow=xtls-rprx-vision&type=xhttp&host=$argodomain&path=$uuid-vx&mode=packet-up&security=tls&sni=$argodomain&fp=chrome&insecure=0&allowInsecure=0#${sxname}vless-xhttp-tls-argo-enc-vision-$hostname"
-echo "$vwatls_link1" >> "$HOME/agsbx/jhsub.txt"
+echo "$vwatls_link1" >> "$HOME/cfasbx/jhsub.txt"
 vwa_link2="vless://$uuid@$cdnip2:80?encryption=$enkey&flow=xtls-rprx-vision&type=xhttp&host=$argodomain&path=$uuid-vx&mode=packet-up&security=none#${sxname}vless-xhttp-argo-enc-vision-$hostname"
-echo "$vwa_link2" >> "$HOME/agsbx/jhsub.txt"
+echo "$vwa_link2" >> "$HOME/cfasbx/jhsub.txt"
 fi
-sbtk=$(cat "$HOME/agsbx/sbargotoken.log" 2>/dev/null)
+sbtk=$(cat "$HOME/cfasbx/sbargotoken.log" 2>/dev/null)
 if [ -n "$sbtk" ]; then
 nametn="Argo固定隧道token：$sbtk"
 fi
 argoshow=$(
-echo "Argo隧道端口正在使用$vlvm-ws主协议端口：$(cat $HOME/agsbx/argoport.log 2>/dev/null)
+echo "Argo隧道端口正在使用$vlvm-ws主协议端口：$(cat $HOME/cfasbx/argoport.log 2>/dev/null)
 Argo域名：$argodomain
 $nametn
 
@@ -2095,7 +2095,7 @@ clxy="$(get_func clvlpt; get_func clsspt; get_func clanpt; get_func clvmpt; get_
 sbgz="$(get_func sbvlpt1; get_func sbsspt1; get_func sbanpt1; get_func sbarpt1; get_func sbvmpt1; get_func sbhypt1; get_func sbtupt1; get_func sbvmargopt1)"
 clgz="$({ get_func clvlpt1; get_func clsspt1; get_func clanpt1; get_func clvmpt1; get_func clhypt1; get_func cltupt1; get_func clvmargopt1; } | sed '2,$s/^/    /')"
 sbgz=$(printf "%s\n" "$sbgz" | sed '$ s/,$//')
-cat > $HOME/agsbx/sbox.json <<EOF
+cat > $HOME/cfasbx/sbox.json <<EOF
 {
     "log": {
         "disabled": false,
@@ -2274,7 +2274,7 @@ cat > $HOME/agsbx/sbox.json <<EOF
 }
 EOF
 
-cat > $HOME/agsbx/clmi.yaml <<EOF
+cat > $HOME/cfasbx/clmi.yaml <<EOF
 port: 7890
 allow-lan: true
 mode: rule
@@ -2347,11 +2347,11 @@ EOF
 echo "---------------------------------------------------------"
 echo "$argoshow"
 echo
-if [ -s $HOME/agsbx/subport.log ]; then
-showsubport=$(cat $HOME/agsbx/subport.log)
+if [ -s $HOME/cfasbx/subport.log ]; then
+showsubport=$(cat $HOME/cfasbx/subport.log)
 if ps -ef 2>/dev/null | grep "$showsubport" | grep -v grep >/dev/null; then
-showsubtoken=$(cat $HOME/agsbx/subtoken.log 2>/dev/null)
-subip=$(cat $HOME/agsbx/server_ip.log 2>/dev/null)
+showsubtoken=$(cat $HOME/cfasbx/subtoken.log 2>/dev/null)
+subip=$(cat $HOME/cfasbx/server_ip.log 2>/dev/null)
 suburl="$subip:$showsubport/$showsubtoken"
 echo "**********************************************************"
 echo "Clash/Mihomo本地IP订阅地址：http://$suburl/clmi.yaml"
@@ -2362,23 +2362,23 @@ fi
 fi
 echo
 echo "---------------------------------------------------------"
-echo "聚合节点信息，请进入 $HOME/agsbx/jhsub.txt 文件目录查看或者运行 cat $HOME/agsbx/jhsub.txt 查看"
+echo "聚合节点信息，请进入 $HOME/cfasbx/jhsub.txt 文件目录查看或者运行 cat $HOME/cfasbx/jhsub.txt 查看"
 echo "========================================================="
 showstartcmd
 echo
-echo "相关快捷方式如下：(首次安装成功后需重连SSH，agsbx快捷方式才可生效；如未生效，请使用主脚本)"
+echo "相关快捷方式如下：(首次安装成功后需重连SSH，cfasbx快捷方式才可生效；如未生效，请使用主脚本)"
 showmode
 }
 cleandel(){
-for P in /proc/[0-9]*; do if [ -L "$P/exe" ]; then TARGET=$(readlink -f "$P/exe" 2>/dev/null); if echo "$TARGET" | grep -qE '/agsbx/c|/agsbx/s|/agsbx/x'; then PID=$(basename "$P"); kill "$PID" 2>/dev/null; fi; fi; done
-kill -15 $(pgrep -f 'agsbx/s' 2>/dev/null) $(pgrep -f 'agsbx/c' 2>/dev/null) $(pgrep -f 'agsbx/x' 2>/dev/null) $(pgrep -f 'websbx' 2>/dev/null) >/dev/null 2>&1
-sed -i '/agsbx/d' ~/.bashrc
+for P in /proc/[0-9]*; do if [ -L "$P/exe" ]; then TARGET=$(readlink -f "$P/exe" 2>/dev/null); if echo "$TARGET" | grep -qE '/cfasbx/c|/cfasbx/s|/cfasbx/x'; then PID=$(basename "$P"); kill "$PID" 2>/dev/null; fi; fi; done
+kill -15 $(pgrep -f 'cfasbx/s' 2>/dev/null) $(pgrep -f 'cfasbx/c' 2>/dev/null) $(pgrep -f 'cfasbx/x' 2>/dev/null) $(pgrep -f 'websbx' 2>/dev/null) >/dev/null 2>&1
+sed -i '/cfasbx/d' ~/.bashrc
 sed -i '/export PATH="\$HOME\/bin:\$PATH"/d' ~/.bashrc
 . ~/.bashrc 2>/dev/null
 crontab -l > /tmp/crontab.tmp 2>/dev/null
-sed -i '/agsbx\/sing-box/d' /tmp/crontab.tmp
-sed -i '/agsbx\/xray/d' /tmp/crontab.tmp
-sed -i '/agsbx\/cloudflared/d' /tmp/crontab.tmp
+sed -i '/cfasbx\/sing-box/d' /tmp/crontab.tmp
+sed -i '/cfasbx\/xray/d' /tmp/crontab.tmp
+sed -i '/cfasbx\/cloudflared/d' /tmp/crontab.tmp
 sed -i '/websbx/d' /tmp/crontab.tmp
 crontab /tmp/crontab.tmp >/dev/null 2>&1
 rm /tmp/crontab.tmp
@@ -2402,32 +2402,32 @@ rc-service ip6tables save >/dev/null 2>&1
 fi
 }
 xrestart(){
-kill -15 $(pgrep -f 'agsbx/x' 2>/dev/null) >/dev/null 2>&1
+kill -15 $(pgrep -f 'cfasbx/x' 2>/dev/null) >/dev/null 2>&1
 if pidof systemd >/dev/null 2>&1; then
 systemctl restart xr >/dev/null 2>&1
 elif command -v rc-service >/dev/null 2>&1; then
 rc-service xray restart >/dev/null 2>&1
 else
-nohup $HOME/agsbx/xray run -c $HOME/agsbx/xr.json >/dev/null 2>&1 &
+nohup $HOME/cfasbx/xray run -c $HOME/cfasbx/xr.json >/dev/null 2>&1 &
 fi
 }
 sbrestart(){
-kill -15 $(pgrep -f 'agsbx/s' 2>/dev/null) >/dev/null 2>&1
+kill -15 $(pgrep -f 'cfasbx/s' 2>/dev/null) >/dev/null 2>&1
 if pidof systemd >/dev/null 2>&1; then
 systemctl restart sb >/dev/null 2>&1
 elif command -v rc-service >/dev/null 2>&1; then
 rc-service sing-box restart >/dev/null 2>&1
 else
-nohup $HOME/agsbx/sing-box run -c $HOME/agsbx/sb.json >/dev/null 2>&1 &
+nohup $HOME/cfasbx/sing-box run -c $HOME/cfasbx/sb.json >/dev/null 2>&1 &
 fi
 }
 uparg(){
 argo_target="$1"
-if [ ! -x "$HOME/agsbx/cloudflared" ]; then
-echo "未找到 $HOME/agsbx/cloudflared，未启用Argo，无需更新"
+if [ ! -x "$HOME/cfasbx/cloudflared" ]; then
+echo "未找到 $HOME/cfasbx/cloudflared，未启用Argo，无需更新"
 return 1
 fi
-argo_cur=$("$HOME/agsbx/cloudflared" version 2>/dev/null | awk '{print $3}')
+argo_cur=$("$HOME/cfasbx/cloudflared" version 2>/dev/null | awk '{print $3}')
 if [ -n "$argo_target" ]; then
 argo_new=$(echo "$argo_target" | sed 's/^v//')
 else
@@ -2443,7 +2443,7 @@ echo "Cloudflared-argo已是最新版本：$argo_cur，无需更新"
 return 1
 fi
 echo "Cloudflared-argo：${argo_cur:-未知} -> $argo_new"
-argo_tmp="$HOME/agsbx/cloudflared.new"
+argo_tmp="$HOME/cfasbx/cloudflared.new"
 argo_url="https://github.com/cloudflare/cloudflared/releases/download/$argo_new/cloudflared-linux-$cpu"
 rm -f "$argo_tmp"
 (command -v curl >/dev/null 2>&1 && curl -Lo "$argo_tmp" -# --retry 2 "$argo_url") || (command -v wget >/dev/null 2>&1 && wget -O "$argo_tmp" --tries=2 "$argo_url")
@@ -2453,15 +2453,15 @@ echo "下载失败或新文件无法运行，已放弃更新，当前Argo未改�
 rm -f "$argo_tmp"
 return 1
 fi
-cp -f "$HOME/agsbx/cloudflared" "$HOME/agsbx/cloudflared.bak" 2>/dev/null
-mv -f "$argo_tmp" "$HOME/agsbx/cloudflared"
-if [ ! -e "$HOME/agsbx/sbargotoken.log" ]; then
+cp -f "$HOME/cfasbx/cloudflared" "$HOME/cfasbx/cloudflared.bak" 2>/dev/null
+mv -f "$argo_tmp" "$HOME/cfasbx/cloudflared"
+if [ ! -e "$HOME/cfasbx/sbargotoken.log" ]; then
 echo "提示：当前是临时隧道，重启后trycloudflare域名会变化（固定隧道不受影响）"
 fi
 return 0
 }
 argorestart(){
-if [ -e "$HOME/agsbx/sbargotoken.log" ]; then
+if [ -e "$HOME/cfasbx/sbargotoken.log" ]; then
 if pidof systemd >/dev/null 2>&1; then
 systemctl restart argo >/dev/null 2>&1
 [ -e /etc/systemd/system/argo-quic.service ] && systemctl restart argo-quic >/dev/null 2>&1
@@ -2472,23 +2472,23 @@ rc-service argo restart >/dev/null 2>&1
 return 0
 fi
 fi
-for P in /proc/[0-9]*; do [ -L "$P/exe" ] || continue; TARGET=$(readlink -f "$P/exe" 2>/dev/null) || continue; case "$TARGET" in *"/agsbx/c"*) kill "$(basename "$P")" 2>/dev/null ;; esac; done
-kill -15 $(pgrep -f 'agsbx/c' 2>/dev/null) >/dev/null 2>&1
+for P in /proc/[0-9]*; do [ -L "$P/exe" ] || continue; TARGET=$(readlink -f "$P/exe" 2>/dev/null) || continue; case "$TARGET" in *"/cfasbx/c"*) kill "$(basename "$P")" 2>/dev/null ;; esac; done
+kill -15 $(pgrep -f 'cfasbx/c' 2>/dev/null) >/dev/null 2>&1
 sleep 1
-if [ -e "$HOME/agsbx/sbargotoken.log" ]; then
-if [ "$(cat $HOME/agsbx/argoproto 2>/dev/null)" = "dual" ]; then
-nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol http2 run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
-nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
+if [ -e "$HOME/cfasbx/sbargotoken.log" ]; then
+if [ "$(cat $HOME/cfasbx/argoproto 2>/dev/null)" = "dual" ]; then
+nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol http2 run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
+nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
 else
-nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol $(cat $HOME/agsbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
+nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol $(cat $HOME/cfasbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
 fi
 else
-nohup $HOME/agsbx/cloudflared tunnel --url http://localhost:$(cat $HOME/agsbx/argoport.log 2>/dev/null) --edge-ip-version auto --no-autoupdate --protocol $(cat $HOME/agsbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) > $HOME/agsbx/argo.log 2>&1 &
+nohup $HOME/cfasbx/cloudflared tunnel --url http://localhost:$(cat $HOME/cfasbx/argoport.log 2>/dev/null) --edge-ip-version auto --no-autoupdate --protocol $(cat $HOME/cfasbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) > $HOME/cfasbx/argo.log 2>&1 &
 fi
 }
 if [ "$1" = "del" ]; then
 cleandel
-rm -rf sbx_update "$HOME/agsbx" "$HOME/websbx"
+rm -rf sbx_update "$HOME/cfasbx" "$HOME/websbx"
 echo "卸载完成"
 echo "欢迎再次Cfasbx一键脚本" && sleep 2
 echo
@@ -2496,20 +2496,20 @@ showmode
 exit
 elif [ "$1" = "rep" ]; then
 cleandel
-rm -rf "$HOME/agsbx"/{sb.json,xr.json,sbargoym.log,sbargotoken.log,argo.log,argoport.log,argoproto,cdnym,name}
+rm -rf "$HOME/cfasbx"/{sb.json,xr.json,sbargoym.log,sbargotoken.log,argo.log,argoport.log,argoproto,cdnym,name}
 echo "Cfasbx重置协议完成，开始更新相关协议变量……" && sleep 2
 echo
 elif [ "$1" = "list" ]; then
 cip
 exit
 elif [ "$1" = "upx" ]; then
-for P in /proc/[0-9]*; do [ -L "$P/exe" ] || continue; TARGET=$(readlink -f "$P/exe" 2>/dev/null) || continue; case "$TARGET" in *"/agsbx/x"*) kill "$(basename "$P")" 2>/dev/null ;; esac; done
-kill -15 $(pgrep -f 'agsbx/x' 2>/dev/null) >/dev/null 2>&1
+for P in /proc/[0-9]*; do [ -L "$P/exe" ] || continue; TARGET=$(readlink -f "$P/exe" 2>/dev/null) || continue; case "$TARGET" in *"/cfasbx/x"*) kill "$(basename "$P")" 2>/dev/null ;; esac; done
+kill -15 $(pgrep -f 'cfasbx/x' 2>/dev/null) >/dev/null 2>&1
 upxray && xrestart && echo "Xray内核更新完成" && sleep 2 && cip
 exit
 elif [ "$1" = "ups" ]; then
-for P in /proc/[0-9]*; do [ -L "$P/exe" ] || continue; TARGET=$(readlink -f "$P/exe" 2>/dev/null) || continue; case "$TARGET" in *"/agsbx/s"*) kill "$(basename "$P")" 2>/dev/null ;; esac; done
-kill -15 $(pgrep -f 'agsbx/s' 2>/dev/null) >/dev/null 2>&1
+for P in /proc/[0-9]*; do [ -L "$P/exe" ] || continue; TARGET=$(readlink -f "$P/exe" 2>/dev/null) || continue; case "$TARGET" in *"/cfasbx/s"*) kill "$(basename "$P")" 2>/dev/null ;; esac; done
+kill -15 $(pgrep -f 'cfasbx/s' 2>/dev/null) >/dev/null 2>&1
 upsingbox && sbrestart && echo "Sing-box内核更新完成" && sleep 2 && cip
 exit
 elif [ "$1" = "upa" ]; then
@@ -2520,18 +2520,18 @@ for P in /proc/[0-9]*; do
 [ -L "$P/exe" ] || continue
 TARGET=$(readlink -f "$P/exe" 2>/dev/null) || continue
 case "$TARGET" in
-*"/agsbx/s"*)
+*"/cfasbx/s"*)
 kill "$(basename "$P")" 2>/dev/null
 sbrestart
 ;;
-*"/agsbx/x"*)
+*"/cfasbx/x"*)
 kill "$(basename "$P")" 2>/dev/null
 xrestart
 ;;
-*"/agsbx/c"*)
+*"/cfasbx/c"*)
 kill "$(basename "$P")" 2>/dev/null
-kill -15 $(pgrep -f 'agsbx/c' 2>/dev/null) >/dev/null 2>&1
-if [ -e "$HOME/agsbx/sbargotoken.log" ]; then
+kill -15 $(pgrep -f 'cfasbx/c' 2>/dev/null) >/dev/null 2>&1
+if [ -e "$HOME/cfasbx/sbargotoken.log" ]; then
 if pidof systemd >/dev/null 2>&1; then
 systemctl restart argo >/dev/null 2>&1
 [ -e /etc/systemd/system/argo-quic.service ] && systemctl restart argo-quic >/dev/null 2>&1
@@ -2539,15 +2539,15 @@ elif command -v rc-service >/dev/null 2>&1; then
 rc-service argo restart >/dev/null 2>&1
 [ -e /etc/init.d/argo-quic ] && rc-service argo-quic restart >/dev/null 2>&1
 else
-if [ "$(cat $HOME/agsbx/argoproto 2>/dev/null)" = "dual" ]; then
-nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol http2 run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
-nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
+if [ "$(cat $HOME/cfasbx/argoproto 2>/dev/null)" = "dual" ]; then
+nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol http2 run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
+nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol quic run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
 else
-nohup $HOME/agsbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol $(cat $HOME/agsbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) run --token $(cat $HOME/agsbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
+nohup $HOME/cfasbx/cloudflared tunnel --no-autoupdate --edge-ip-version auto --protocol $(cat $HOME/cfasbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) run --token $(cat $HOME/cfasbx/sbargotoken.log 2>/dev/null) >/dev/null 2>&1 &
 fi
 fi
 else
-nohup $HOME/agsbx/cloudflared tunnel --url http://localhost:$(cat $HOME/agsbx/argoport.log 2>/dev/null) --edge-ip-version auto --no-autoupdate --protocol $(cat $HOME/agsbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) > $HOME/agsbx/argo.log 2>&1 &
+nohup $HOME/cfasbx/cloudflared tunnel --url http://localhost:$(cat $HOME/cfasbx/argoport.log 2>/dev/null) --edge-ip-version auto --no-autoupdate --protocol $(cat $HOME/cfasbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) > $HOME/cfasbx/argo.log 2>&1 &
 fi
 ;;
 esac
@@ -2555,9 +2555,9 @@ done
 sleep 5 && echo "重启完成" && sleep 3 && cip
 exit
 fi
-if ! find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'agsbx/(s|x)' && ! pgrep -f 'agsbx/(s|x)' >/dev/null 2>&1; then
-for P in /proc/[0-9]*; do if [ -L "$P/exe" ]; then TARGET=$(readlink -f "$P/exe" 2>/dev/null); if echo "$TARGET" | grep -qE '/agsbx/c|/agsbx/s|/agsbx/x'; then PID=$(basename "$P"); kill "$PID" 2>/dev/null && echo "Killed $PID ($TARGET)" || echo "Could not kill $PID ($TARGET)"; fi; fi; done
-kill -15 $(pgrep -f 'agsbx/s' 2>/dev/null) $(pgrep -f 'agsbx/c' 2>/dev/null) $(pgrep -f 'agsbx/x' 2>/dev/null) >/dev/null 2>&1
+if ! find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'cfasbx/(s|x)' && ! pgrep -f 'cfasbx/(s|x)' >/dev/null 2>&1; then
+for P in /proc/[0-9]*; do if [ -L "$P/exe" ]; then TARGET=$(readlink -f "$P/exe" 2>/dev/null); if echo "$TARGET" | grep -qE '/cfasbx/c|/cfasbx/s|/cfasbx/x'; then PID=$(basename "$P"); kill "$PID" 2>/dev/null && echo "Killed $PID ($TARGET)" || echo "Could not kill $PID ($TARGET)"; fi; fi; done
+kill -15 $(pgrep -f 'cfasbx/s' 2>/dev/null) $(pgrep -f 'cfasbx/c' 2>/dev/null) $(pgrep -f 'cfasbx/x' 2>/dev/null) >/dev/null 2>&1
 if [ -z "$( (command -v curl >/dev/null 2>&1 && curl -s4m5 -k "$v46url" 2>/dev/null) || (command -v wget >/dev/null 2>&1 && timeout 3 wget -4 -qO- --tries=2 "$v46url" 2>/dev/null) )" ]; then
 echo -e "nameserver 2a00:1098:2b::1\nnameserver 2a00:1098:2c::1" > /etc/resolv.conf
 fi
@@ -2585,50 +2585,50 @@ ins
 if [ -n "$sub" ]; then
 subtokenipsub(){
 if [ -z "$subid" ]; then
-subtoken="$(cat "$HOME/agsbx/uuid")"
+subtoken="$(cat "$HOME/cfasbx/uuid")"
 else
 subtoken="$subid"
 fi
-rm -rf $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"
-echo $subtoken > $HOME/agsbx/subtoken.log
+rm -rf $HOME/websbx/"$(cat $HOME/cfasbx/subtoken.log 2>/dev/null)"
+echo $subtoken > $HOME/cfasbx/subtoken.log
 }
 subportipsub(){
 if [ -z "$subpt" ]; then
-if [ -n "$(cat "$HOME/agsbx/subport.log" 2>/dev/null)" ]; then
-subport=$(cat $HOME/agsbx/subport.log)
+if [ -n "$(cat "$HOME/cfasbx/subport.log" 2>/dev/null)" ]; then
+subport=$(cat $HOME/cfasbx/subport.log)
 else
 subport=$(shuf -i 10000-65535 -n 1)
 fi
 else
 subport="$subpt"
 fi
-echo $subport > $HOME/agsbx/subport.log
+echo $subport > $HOME/cfasbx/subport.log
 }
 subtokenipsub && subportipsub
 echo "请稍后…………"
 kill -15 $(pgrep -f 'websbx' 2>/dev/null) >/dev/null 2>&1
-mkdir -p $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"
-ln -sf $HOME/agsbx/clmi.yaml $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"/clmi.yaml
-ln -sf $HOME/agsbx/sbox.json $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"/sbox.json
-ln -sf $HOME/agsbx/jhsub.txt $HOME/websbx/"$(cat $HOME/agsbx/subtoken.log 2>/dev/null)"/jhsub.txt
+mkdir -p $HOME/websbx/"$(cat $HOME/cfasbx/subtoken.log 2>/dev/null)"
+ln -sf $HOME/cfasbx/clmi.yaml $HOME/websbx/"$(cat $HOME/cfasbx/subtoken.log 2>/dev/null)"/clmi.yaml
+ln -sf $HOME/cfasbx/sbox.json $HOME/websbx/"$(cat $HOME/cfasbx/subtoken.log 2>/dev/null)"/sbox.json
+ln -sf $HOME/cfasbx/jhsub.txt $HOME/websbx/"$(cat $HOME/cfasbx/subtoken.log 2>/dev/null)"/jhsub.txt
 if command -v apk >/dev/null 2>&1; then
-busybox-extras httpd -f -p "$(cat $HOME/agsbx/subport.log 2>/dev/null)" -h $HOME/websbx > /dev/null 2>&1 &
+busybox-extras httpd -f -p "$(cat $HOME/cfasbx/subport.log 2>/dev/null)" -h $HOME/websbx > /dev/null 2>&1 &
 else
-busybox httpd -f -p "$(cat $HOME/agsbx/subport.log 2>/dev/null)" -h $HOME/websbx > /dev/null 2>&1 &
+busybox httpd -f -p "$(cat $HOME/cfasbx/subport.log 2>/dev/null)" -h $HOME/websbx > /dev/null 2>&1 &
 fi
 sleep 5
 if command -v apk >/dev/null 2>&1; then
 cat > /etc/local.d/alpinesubsbx.start <<EOF
 #!/bin/bash
 sleep 10
-busybox-extras httpd -f -p \$(cat $HOME/agsbx/subport.log 2>/dev/null) -h $HOME/websbx > /dev/null 2>&1 &
+busybox-extras httpd -f -p \$(cat $HOME/cfasbx/subport.log 2>/dev/null) -h $HOME/websbx > /dev/null 2>&1 &
 EOF
 chmod +x /etc/local.d/alpinesubsbx.start
 rc-update add local default >/dev/null 2>&1
 else
 crontab -l 2>/dev/null > /tmp/crontab.tmp
 sed -i '/websbx/d' /tmp/crontab.tmp
-echo '@reboot sleep 10 && /bin/bash -c "busybox httpd -f -p $(cat $HOME/agsbx/subport.log 2>/dev/null) -h $HOME/websbx > /dev/null 2>&1 &"' >> /tmp/crontab.tmp
+echo '@reboot sleep 10 && /bin/bash -c "busybox httpd -f -p $(cat $HOME/cfasbx/subport.log 2>/dev/null) -h $HOME/websbx > /dev/null 2>&1 &"' >> /tmp/crontab.tmp
 crontab /tmp/crontab.tmp >/dev/null 2>&1
 rm /tmp/crontab.tmp
 fi
@@ -2639,7 +2639,7 @@ echo
 echo "设置Hysteria2协议的跳跃端口：$hyjpt"
 iptables -t nat -F PREROUTING >/dev/null 2>&1
 ip6tables -t nat -F PREROUTING >/dev/null 2>&1
-hyport=$(cat "$HOME/agsbx/port_hy2")
+hyport=$(cat "$HOME/cfasbx/port_hy2")
 for port in $hyjpt; do
 iptables -t nat -A PREROUTING -p udp --dport "$port" -j DNAT --to-destination :$hyport
 ip6tables -t nat -A PREROUTING -p udp --dport "$port" -j DNAT --to-destination :$hyport
