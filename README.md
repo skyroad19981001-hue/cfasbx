@@ -201,4 +201,4 @@ vwpt="80系端口、指定回源端口" cdnym="CF解析IP的域名" bash <(curl 
 7. 卸载脚本：`cfasbx del` 或者 `主脚本 del`
 8. 临时切换 IPv4/IPv6 节点配置（双栈 VPS 专享）：显示 IPv4 节点配置 `ippz=4 cfasbx list`，显示 IPv6 节点配置 `ippz=6 cfasbx list`
 
-声明：所有代码来源于 Github 社区与 Gemini or Claude 的整合。
+声明：所有代码来源于 Github 社区与 Gemini、Claude 与 Muse 的整合。
