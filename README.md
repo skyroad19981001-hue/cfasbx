@@ -32,7 +32,7 @@
 | 10、启用hysteria2 | `hypt` | 端口指定 | 关闭hy2：端口随机 | 必选之一 【singbox内核：UDP】 |
 | 11、启用tuic | `tupt` | 端口指定 | 关闭tuic：端口随机 | 必选之一 【singbox内核：UDP】 |
 | 12、warp开关 | `warp` | 详见下方15种warp出站模式图 | 关闭warp：singbox与xray内核协议都启用warp全局V4+V6 | 可选，详见下方15种warp出站模式图 |
-| 13、argo开关 | `argo` | 填写vwpt或者vmpt | 关闭argo隧道：关闭argo隧道 | 可选，填写vmpt或vwpt时，vmess-ws或vless-ws变量vmpt或vwpt必须启用，且固定隧道必须填写vmpt或vwpt端口 |
+| 13、argo开关 | `argo` | 填写vwpt或者vmpt | 关闭argo隧道：关闭argo隧道 | 可选，填写vmpt或vwpt时，vmess-ws或vless-ws变量vmpt或vwpt必须启用，且固定隧道必须填写vmpt或vwpt端口vxpt端口 |
 | 14、argo固定隧道域名 | `agn` | 托管在CF上的域名 | 使用临时隧道：使用临时隧道 | 可选，argo填写vmpt或vwpt时才可激活固定隧道 |
 | 15、argo固定隧道token | `agk` | CF获取的ey开头的token | 使用临时隧道：使用临时隧道 | 可选，argo填写vmpt或vwpt时才可激活固定隧道 |
 | 16、uuid密码 | `uuid` | 符合uuid规定格式 | 随机生成：随机生成 | 可选 |
