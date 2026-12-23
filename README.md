@@ -93,7 +93,7 @@ Vless-Xhttp-vision-enc 协议节点（默认开启 ENC 加密，IDX-Google-VPS �
 ```bash
 vxpt="" bash <(curl -Ls https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh)
 ```
-tcp udp双协议
+    #tcp udp双协议
 vxpt="" agqc="dual" bash <(curl -Ls https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh)
 ```
 Vless-ws-vision-enc 协议节点（默认开启 ENC 加密）：
