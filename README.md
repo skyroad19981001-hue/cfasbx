@@ -64,7 +64,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/mai
 bash <(wget -qO- https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh)
 ```
 
-必选其一的协议端口变量：`vwpt=""`、`vmpt=""`、`vmpt="" argo="vmpt"`、`vwpt="" argo="vwpt"`、`vlpt=""`、`xhpt=""`、`anpt=""`、`arpt=""`、`hypt=""`、`tupt=""`、`sspt=""`、`vxpt=""`、`sopt=""`。
+必选其一的协议端口变量：`vwpt=""`、`vmpt=""`、`vmpt="" argo="vmpt"`、`vwpt="" argo="vwpt"`、`vlpt=""`、`xhpt=""`、`anpt=""`、`arpt=""`、`hypt=""`、`tupt=""`、`sspt=""`、`vxpt=""`、`sopt=""`agqc="dual" 。
 
 请参考「一、自定义变量参数说明」中变量的作用说明，变量值填写在 `""` 之间，变量之间空一格，不用的变量可以删除。
 
@@ -93,7 +93,9 @@ Vless-Xhttp-vision-enc 协议节点（默认开启 ENC 加密，IDX-Google-VPS �
 ```bash
 vxpt="" bash <(curl -Ls https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh)
 ```
-
+tcp udp双协议
+vxpt="" agqc="dual" bash <(curl -Ls https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh)
+```
 Vless-ws-vision-enc 协议节点（默认开启 ENC 加密）：
 
 ```bash
