@@ -13,14 +13,6 @@ export LANG=en_US.UTF-8
 [ -z "${sopt+x}" ] || sop=yes
 [ -z "${warp+x}" ] || wap=yes
 [ -z "${alns+x}" ] || alns=yes
-# 双隧道：argo="vmpt+vxpt" 入门版VMess-WS(agn2) + 性能版VLESS-XHTTP(agn)，一个固定隧道token，面板ingress双域名各指一个本地端口
-if [ -n "${argo:-}" ] && [ "${argo#*+}" != "$argo" ]; then
-if [ "$argo" != "vmpt+vxpt" ] && [ "$argo" != "vxpt+vmpt" ]; then echo "提示：双隧道只支持 argo=\"vmpt+vxpt\"，未做任何改动，再见！"; exit 1; fi
-argo="vmpt+vxpt"
-if [ -z "${vmpt:-}" ] || [ -z "${vxpt:-}" ] || [ -z "${agn:-}" ] || [ -z "${agn2:-}" ] || [ -z "${agk:-}" ]; then echo "提示：双隧道必须同时传 vmpt、vxpt、agn(XHTTP域名)、agn2(VMess域名)、agk，未做任何改动，再见！"; exit 1; fi
-if [ "$vmpt" = "$vxpt" ]; then echo "提示：双隧道 vmpt 与 vxpt 不能同端口，未做任何改动，再见！"; exit 1; fi
-if [ "$agn" = "$agn2" ]; then echo "提示：双隧道 agn 与 agn2 不能同域名，未做任何改动，再见！"; exit 1; fi
-fi
 if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'cfasbx/(s|x)' || pgrep -f 'cfasbx/(s|x)' >/dev/null 2>&1; then
 if [ "$1" = "rep" ]; then
 [ "$vwp" = yes ] || [ "$sop" = yes ] || [ "$vxp" = yes ] || [ "$ssp" = yes ] || [ "$vlp" = yes ] || [ "$vmp" = yes ] || [ "$hyp" = yes ] || [ "$tup" = yes ] || [ "$xhp" = yes ] || [ "$anp" = yes ] || [ "$arp" = yes ] || [ "$alns" = yes ] || { echo "提示：rep重置协议时，请在脚本前至少设置一个协议变量哦，再见！"; exit; }
@@ -50,7 +42,6 @@ export ym_vl_re=${reym:-''}
 export cdnym=${cdnym:-''}
 export argo=${argo:-''}
 export ARGO_DOMAIN=${agn:-''}
-export ARGO_DOMAIN2=${agn2:-''}
 export ARGO_AUTH=${agk:-''}
 export agqc=${agqc:-''}
 export hyym=${hyym:-''}
@@ -71,14 +62,13 @@ echo "更新Argo(cloudflared)命令：cfasbx upa [可选版本号] 【或者】 
 echo "重启脚本命令：cfasbx res 【或者】 主脚本 res"
 echo "卸载脚本命令：cfasbx del 【或者】 主脚本 del"
 echo "双栈VPS显示IPv4/IPv6节点配置命令：ippz=4或6 cfasbx list 【或者】 ippz=4或6 主脚本 list"
-echo "双隧道命令：vmpt=VMess端口 vxpt=XHTTP端口 argo=\"vmpt+vxpt\" agn=XHTTP域名 agn2=VMess域名 agk=固定隧道token 主脚本 rep（面板ingress双域名各指对应本地端口）"
 echo "---------------------------------------------------------"
 echo
 }
 # 完整启动命令：安装/rep 成功时把本次参数存到 $HOME/cfasbx/startcmd.log，cfasbx list 直接显示，不用翻历史记录或记事本
 savestartcmd(){
 local v val cmd=""
-for v in uuid vlpt vmpt vwpt hypt tupt xhpt vxpt anpt sspt arpt sopt warp reym cdnym argo agn agn2 agk agqc hyym cftk ippz name oap hyjpt sub subid subpt; do
+for v in uuid vlpt vmpt vwpt hypt tupt xhpt vxpt anpt sspt arpt sopt warp reym cdnym argo agn agk agqc hyym cftk ippz name oap hyjpt sub subid subpt; do
 val="${!v}"
 [ -n "$val" ] && cmd="$cmd $v=\"$val\""
 done
@@ -110,14 +100,12 @@ local cmd="" vlvm ap
 [ -s "$HOME/cfasbx/port_vw" ] && cmd="$cmd vwpt=$(cat $HOME/cfasbx/port_vw)"
 [ -s "$HOME/cfasbx/name" ] && cmd="$cmd name=\"$(cat $HOME/cfasbx/name)\""
 [ -s "$HOME/cfasbx/sbargoym.log" ] && cmd="$cmd agn=\"$(cat $HOME/cfasbx/sbargoym.log)\""
-[ -s "$HOME/cfasbx/sbargoym2.log" ] && cmd="$cmd agn2=\"$(cat $HOME/cfasbx/sbargoym2.log)\""
 [ -s "$HOME/cfasbx/sbargotoken.log" ] && cmd="$cmd agk=\"$(cat $HOME/cfasbx/sbargotoken.log)\""
 vlvm=$(cat "$HOME/cfasbx/vlvm" 2>/dev/null)
 case "$vlvm" in
 Vmess) cmd="$cmd argo=\"vmpt\"" ;;
 Vless) cmd="$cmd argo=\"vwpt\"" ;;
 Vlessxh) cmd="$cmd argo=\"vxpt\"" ;;
-Vmessxh) cmd="$cmd argo=\"vmpt+vxpt\"" ;;
 esac
 ap=$(cat "$HOME/cfasbx/argoproto" 2>/dev/null)
 [ "$ap" = dual ] || [ "$ap" = quic ] && cmd="$cmd agqc=\"$ap\""
@@ -132,7 +120,7 @@ fi
 fi
 }
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-echo "当前版本：V26.12.23"
+echo "当前版本：V26.12.19"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 hostname=$(uname -a | awk '{print $2}')
 op=$(cat /etc/redhat-release 2>/dev/null || cat /etc/os-release 2>/dev/null | grep -i pretty_name | cut -d \" -f2)
@@ -1224,7 +1212,7 @@ echo "下载Cloudflared-argo最新正式版内核：$argocore"
 url="https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-$cpu"; out="$HOME/cfasbx/cloudflared"; (command -v curl>/dev/null 2>&1 && curl -Lo "$out" -# --retry 2 "$url") || (command -v wget>/dev/null 2>&1 && timeout 3 wget -O "$out" --tries=2 "$url")
 chmod +x "$HOME/cfasbx/cloudflared"
 fi
-if [ "$argo" = "vmpt+vxpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vx" 2>/dev/null); argoport2=$(cat "$HOME/cfasbx/port_vm_ws" 2>/dev/null); echo "Vmessxh" > "$HOME/cfasbx/vlvm"; echo "$argoport2" > "$HOME/cfasbx/argoport2.log"; elif [ "$argo" = "vmpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vm_ws" 2>/dev/null); echo "Vmess" > "$HOME/cfasbx/vlvm"; rm -f "$HOME/cfasbx/argoport2.log" "$HOME/cfasbx/sbargoym2.log"; elif [ "$argo" = "vwpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vw" 2>/dev/null); echo "Vless" > "$HOME/cfasbx/vlvm"; rm -f "$HOME/cfasbx/argoport2.log" "$HOME/cfasbx/sbargoym2.log"; elif [ "$argo" = "vxpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vx" 2>/dev/null); echo "Vlessxh" > "$HOME/cfasbx/vlvm"; rm -f "$HOME/cfasbx/argoport2.log" "$HOME/cfasbx/sbargoym2.log"; fi; echo "$argoport" > "$HOME/cfasbx/argoport.log"
+if [ "$argo" = "vmpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vm_ws" 2>/dev/null); echo "Vmess" > "$HOME/cfasbx/vlvm"; elif [ "$argo" = "vwpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vw" 2>/dev/null); echo "Vless" > "$HOME/cfasbx/vlvm"; elif [ "$argo" = "vxpt" ]; then argoport=$(cat "$HOME/cfasbx/port_vx" 2>/dev/null); echo "Vlessxh" > "$HOME/cfasbx/vlvm"; fi; echo "$argoport" > "$HOME/cfasbx/argoport.log"
 if [ "$agqc" = "dual" ]; then argoproto=dual; elif [ "$agqc" = "quic" ]; then argoproto=quic; else argoproto=http2; fi; echo "$argoproto" > "$HOME/cfasbx/argoproto"
 if [ "$argoproto" = "dual" ]; then argoproto_main=http2; else argoproto_main="$argoproto"; fi
 if [ -n "${ARGO_DOMAIN}" ] && [ -n "${ARGO_AUTH}" ]; then
@@ -1304,7 +1292,6 @@ nohup "$HOME/cfasbx/cloudflared" tunnel --no-autoupdate --edge-ip-version auto -
 fi
 fi
 echo "${ARGO_DOMAIN}" > "$HOME/cfasbx/sbargoym.log"
-if [ "$argo" = "vmpt+vxpt" ]; then echo "${ARGO_DOMAIN2}" > "$HOME/cfasbx/sbargoym2.log"; else rm -f "$HOME/cfasbx/sbargoym2.log" "$HOME/cfasbx/argoport2.log"; fi
 echo "${ARGO_AUTH}" > "$HOME/cfasbx/sbargotoken.log"
 else
 argoname='临时'
@@ -1319,7 +1306,6 @@ argodomain=$(grep -a trycloudflare.com "$HOME/cfasbx/argo.log" 2>/dev/null | awk
 fi
 if [ -n "${argodomain}" ]; then
 echo "Argo$argoname隧道申请成功"
-if [ "$argo" = "vmpt+vxpt" ]; then echo "双隧道：${ARGO_DOMAIN} -> localhost:${argoport} (VLESS-XHTTP)，${ARGO_DOMAIN2} -> localhost:${argoport2} (VMess-WS)，面板ingress请按此配置"; fi
 else
 echo "Argo$argoname隧道申请失败，请稍后再试"
 fi
@@ -1334,7 +1320,7 @@ mkdir -p "$HOME/bin"
 (command -v curl >/dev/null 2>&1 && curl -sL "$cfasbxurl" -o "$SCRIPT_PATH") || (command -v wget >/dev/null 2>&1 && wget -qO "$SCRIPT_PATH" "$cfasbxurl")
 chmod +x "$SCRIPT_PATH"
 if ! pidof systemd >/dev/null 2>&1 && ! command -v rc-service >/dev/null 2>&1; then
-echo "if ! find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'cfasbx/(s|x)' && ! pgrep -f 'cfasbx/(s|x)' >/dev/null 2>&1; then echo '检测到系统可能中断过，或者变量格式错误？建议在SSH对话框输入 reboot 重启下服务器。现在自动执行Cfasbx脚本的节点恢复操作，请稍等……'; sleep 6; export cdnym=\"${cdnym}\" name=\"${name}\" ippz=\"${ippz}\" argo=\"${argo}\" uuid=\"${uuid}\" $wap=\"${warp}\" $xhp=\"${port_xh}\" $vxp=\"${port_vx}\" $ssp=\"${port_ss}\" $sop=\"${port_so}\" $anp=\"${port_an}\" $arp=\"${port_ar}\" $vlp=\"${port_vl_re}\" $vwp=\"${port_vw}\" $vmp=\"${port_vm_ws}\" $hyp=\"${port_hy2}\" $tup=\"${port_tu}\" reym=\"${ym_vl_re}\" agn=\"${ARGO_DOMAIN}\" agn2=\"${ARGO_DOMAIN2}\" agk=\"${ARGO_AUTH}\"; bash "$HOME/bin/cfasbx"; fi" >> ~/.bashrc
+echo "if ! find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'cfasbx/(s|x)' && ! pgrep -f 'cfasbx/(s|x)' >/dev/null 2>&1; then echo '检测到系统可能中断过，或者变量格式错误？建议在SSH对话框输入 reboot 重启下服务器。现在自动执行Cfasbx脚本的节点恢复操作，请稍等……'; sleep 6; export cdnym=\"${cdnym}\" name=\"${name}\" ippz=\"${ippz}\" argo=\"${argo}\" uuid=\"${uuid}\" $wap=\"${warp}\" $xhp=\"${port_xh}\" $vxp=\"${port_vx}\" $ssp=\"${port_ss}\" $sop=\"${port_so}\" $anp=\"${port_an}\" $arp=\"${port_ar}\" $vlp=\"${port_vl_re}\" $vwp=\"${port_vw}\" $vmp=\"${port_vm_ws}\" $hyp=\"${port_hy2}\" $tup=\"${port_tu}\" reym=\"${ym_vl_re}\" agn=\"${ARGO_DOMAIN}\" agk=\"${ARGO_AUTH}\"; bash "$HOME/bin/cfasbx"; fi" >> ~/.bashrc
 fi
 sed -i '/export PATH="\$HOME\/bin:\$PATH"/d' ~/.bashrc
 echo 'export PATH="$HOME/bin:$PATH"' >> "$HOME/.bashrc"
@@ -1938,37 +1924,34 @@ echo
 fi
 argodomain=$(cat "$HOME/cfasbx/sbargoym.log" 2>/dev/null)
 [ -z "$argodomain" ] && argodomain=$(grep -a trycloudflare.com "$HOME/cfasbx/argo.log" 2>/dev/null | awk 'NR==2{print}' | awk -F// '{print $2}' | awk '{print $1}')
-argodomain2=$(cat "$HOME/cfasbx/sbargoym2.log" 2>/dev/null)
 if [ -n "$argodomain" ]; then
 vlvm=$(cat $HOME/cfasbx/vlvm 2>/dev/null)
-vmargodomain="$argodomain"
-[ "$vlvm" = "Vmessxh" ] && [ -n "$argodomain2" ] && vmargodomain="$argodomain2"
-if [ "$vlvm" = "Vmess" ] || [ "$vlvm" = "Vmessxh" ]; then
-vmatls_link1="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-443\", \"add\": \"$cdnip1\", \"port\": \"443\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$vmargodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
+if [ "$vlvm" = "Vmess" ]; then
+vmatls_link1="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-443\", \"add\": \"$cdnip1\", \"port\": \"443\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
 echo "$vmatls_link1" >> "$HOME/cfasbx/jhsub.txt"
-vmatls_link2="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-8443\", \"add\": \"yg2.ygkkk.dpdns.org\", \"port\": \"8443\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$vmargodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
+vmatls_link2="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-8443\", \"add\": \"yg2.ygkkk.dpdns.org\", \"port\": \"8443\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
 echo "$vmatls_link2" >> "$HOME/cfasbx/jhsub.txt"
-vmatls_link3="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2053\", \"add\": \"yg3.ygkkk.dpdns.org\", \"port\": \"2053\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$vmargodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
+vmatls_link3="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2053\", \"add\": \"yg3.ygkkk.dpdns.org\", \"port\": \"2053\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
 echo "$vmatls_link3" >> "$HOME/cfasbx/jhsub.txt"
-vmatls_link4="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2083\", \"add\": \"yg4.ygkkk.dpdns.org\", \"port\": \"2083\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$vmargodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
+vmatls_link4="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2083\", \"add\": \"yg4.ygkkk.dpdns.org\", \"port\": \"2083\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
 echo "$vmatls_link4" >> "$HOME/cfasbx/jhsub.txt"
-vmatls_link5="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2087\", \"add\": \"yg5.ygkkk.dpdns.org\", \"port\": \"2087\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$vmargodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
+vmatls_link5="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2087\", \"add\": \"yg5.ygkkk.dpdns.org\", \"port\": \"2087\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
 echo "$vmatls_link5" >> "$HOME/cfasbx/jhsub.txt"
-vmatls_link6="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2096\", \"add\": \"[2606:4700::0]\", \"port\": \"2096\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$vmargodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
+vmatls_link6="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-tls-argo-$hostname-2096\", \"add\": \"[2606:4700::0]\", \"port\": \"2096\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"tls\", \"sni\": \"$argodomain\", \"alpn\": \"\", \"fp\": \"chrome\"}" | base64 -w0)"
 echo "$vmatls_link6" >> "$HOME/cfasbx/jhsub.txt"
-vma_link7="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-80\", \"add\": \"$cdnip2\", \"port\": \"80\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vma_link7="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-80\", \"add\": \"$cdnip2\", \"port\": \"80\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vma_link7" >> "$HOME/cfasbx/jhsub.txt"
-vma_link8="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-8080\", \"add\": \"yg7.ygkkk.dpdns.org\", \"port\": \"8080\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vma_link8="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-8080\", \"add\": \"yg7.ygkkk.dpdns.org\", \"port\": \"8080\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vma_link8" >> "$HOME/cfasbx/jhsub.txt"
-vma_link9="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-8880\", \"add\": \"yg8.ygkkk.dpdns.org\", \"port\": \"8880\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vma_link9="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-8880\", \"add\": \"yg8.ygkkk.dpdns.org\", \"port\": \"8880\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vma_link9" >> "$HOME/cfasbx/jhsub.txt"
-vma_link10="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2052\", \"add\": \"yg9.ygkkk.dpdns.org\", \"port\": \"2052\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vma_link10="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2052\", \"add\": \"yg9.ygkkk.dpdns.org\", \"port\": \"2052\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vma_link10" >> "$HOME/cfasbx/jhsub.txt"
-vma_link11="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2082\", \"add\": \"yg10.ygkkk.dpdns.org\", \"port\": \"2082\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vma_link11="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2082\", \"add\": \"yg10.ygkkk.dpdns.org\", \"port\": \"2082\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vma_link11" >> "$HOME/cfasbx/jhsub.txt"
-vma_link12="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2086\", \"add\": \"yg11.ygkkk.dpdns.org\", \"port\": \"2086\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vma_link12="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2086\", \"add\": \"yg11.ygkkk.dpdns.org\", \"port\": \"2086\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vma_link12" >> "$HOME/cfasbx/jhsub.txt"
-vma_link13="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2095\", \"add\": \"[2400:cb00:2049::0]\", \"port\": \"2095\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$vmargodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
+vma_link13="vmess://$(echo "{ \"v\": \"2\", \"ps\": \"${sxname}vmess-ws-argo-$hostname-2095\", \"add\": \"[2400:cb00:2049::0]\", \"port\": \"2095\", \"id\": \"$uuid\", \"aid\": \"0\", \"scy\": \"auto\", \"net\": \"ws\", \"type\": \"none\", \"host\": \"$argodomain\", \"path\": \"/$uuid-vm\", \"tls\": \"\"}" | base64 -w0)"
 echo "$vma_link13" >> "$HOME/cfasbx/jhsub.txt"
 sbvmargopt(){
 cat <<EOF
@@ -1978,7 +1961,7 @@ cat <<EOF
             "tag": "${sxname}vmess-ws-tls-argo-$hostname-443",
             "tls": {
                 "enabled": true,
-                "server_name": "$vmargodomain",
+                "server_name": "$argodomain",
                 "insecure": false,
                 "utls": {
                     "enabled": true,
@@ -1989,7 +1972,7 @@ cat <<EOF
             "transport": {
                 "headers": {
                     "Host": [
-                        "$vmargodomain"
+                        "$argodomain"
                     ]
                 },
                 "path": "$uuid-vm",
@@ -2005,7 +1988,7 @@ cat <<EOF
             "tag": "${sxname}vmess-ws-argo-$hostname-80",
             "tls": {
                 "enabled": false,
-                "server_name": "$vmargodomain",
+                "server_name": "$argodomain",
                 "insecure": false,
                 "utls": {
                     "enabled": true,
@@ -2016,7 +1999,7 @@ cat <<EOF
             "transport": {
                 "headers": {
                     "Host": [
-                        "$vmargodomain"
+                        "$argodomain"
                     ]
                 },
                 "path": "$uuid-vm",
@@ -2044,11 +2027,11 @@ cat <<EOF
   udp: true
   tls: true
   network: ws
-  servername: $vmargodomain                    
+  servername: $argodomain                    
   ws-opts:
     path: "$uuid-vm"                             
     headers:
-      Host: $vmargodomain
+      Host: $argodomain
 - name: ${sxname}vmess-ws-argo-$hostname-80                         
   type: vmess
   server: "$cdnip2"                        
@@ -2059,24 +2042,23 @@ cat <<EOF
   udp: true
   tls: false
   network: ws
-  servername: $vmargodomain                    
+  servername: $argodomain                    
   ws-opts:
     path: "$uuid-vm"                             
     headers:
-      Host: $vmargodomain
+      Host: $argodomain
 EOF
 }
 clvmargopt1(){
 echo "- ${sxname}vmess-ws-tls-argo-$hostname-443"
 echo "- ${sxname}vmess-ws-argo-$hostname-80"
 }
-fi
-if [ "$vlvm" = "Vless" ]; then
+elif [ "$vlvm" = "Vless" ]; then
 vwatls_link1="vless://$uuid@$cdnip1:443?encryption=$enkey&flow=xtls-rprx-vision&type=ws&host=$argodomain&path=$uuid-vw&security=tls&sni=$argodomain&fp=chrome&insecure=0&allowInsecure=0#${sxname}vless-ws-tls-argo-enc-vision-$hostname"
 echo "$vwatls_link1" >> "$HOME/cfasbx/jhsub.txt"
 vwa_link2="vless://$uuid@$cdnip2:80?encryption=$enkey&flow=xtls-rprx-vision&type=ws&host=$argodomain&path=$uuid-vw&security=none#${sxname}vless-ws-argo-enc-vision-$hostname"
 echo "$vwa_link2" >> "$HOME/cfasbx/jhsub.txt"
-elif [ "$vlvm" = "Vlessxh" ] || [ "$vlvm" = "Vmessxh" ]; then
+elif [ "$vlvm" = "Vlessxh" ]; then
 vwatls_link1="vless://$uuid@$cdnip1:443?encryption=$enkey&flow=xtls-rprx-vision&type=xhttp&host=$argodomain&path=$uuid-vx&mode=packet-up&security=tls&sni=$argodomain&fp=chrome&insecure=0&allowInsecure=0#${sxname}vless-xhttp-tls-argo-enc-vision-$hostname"
 echo "$vwatls_link1" >> "$HOME/cfasbx/jhsub.txt"
 vwa_link2="vless://$uuid@$cdnip2:80?encryption=$enkey&flow=xtls-rprx-vision&type=xhttp&host=$argodomain&path=$uuid-vx&mode=packet-up&security=none#${sxname}vless-xhttp-argo-enc-vision-$hostname"
@@ -2086,22 +2068,6 @@ sbtk=$(cat "$HOME/cfasbx/sbargotoken.log" 2>/dev/null)
 if [ -n "$sbtk" ]; then
 nametn="Argo固定隧道token：$sbtk"
 fi
-if [ "$vlvm" = "Vmessxh" ]; then
-argoshow=$(
-echo "Argo双隧道：VLESS-XHTTP端口 $(cat $HOME/cfasbx/argoport.log 2>/dev/null)，VMess-WS端口 $(cat $HOME/cfasbx/argoport2.log 2>/dev/null)
-Argo域名：$argodomain (XHTTP) / $vmargodomain (VMess)
-$nametn
-
-1、💣443端口的双隧道节点(优选IP与443系端口随便换)
-XHTTP：$vwatls_link1
-VMess：$vmatls_link1
-
-2、💣80端口的双隧道节点(优选IP与80系端口随便换)
-XHTTP：$vwa_link2
-VMess：$vma_link7
-"
-)
-else
 argoshow=$(
 echo "Argo隧道端口正在使用$vlvm-ws主协议端口：$(cat $HOME/cfasbx/argoport.log 2>/dev/null)
 Argo域名：$argodomain
@@ -2114,7 +2080,6 @@ ${vmatls_link1}${vwatls_link1}
 ${vma_link7}${vwa_link2}
 "
 )
-fi
 fi
 
 get_func() {
@@ -2531,7 +2496,7 @@ showmode
 exit
 elif [ "$1" = "rep" ]; then
 cleandel
-rm -rf "$HOME/cfasbx"/{sb.json,xr.json,sbargoym.log,sbargoym2.log,sbargotoken.log,argo.log,argoport.log,argoport2.log,argoproto,cdnym,name}
+rm -rf "$HOME/cfasbx"/{sb.json,xr.json,sbargoym.log,sbargotoken.log,argo.log,argoport.log,argoproto,cdnym,name}
 echo "Cfasbx重置协议完成，开始更新相关协议变量……" && sleep 2
 echo
 elif [ "$1" = "list" ]; then
